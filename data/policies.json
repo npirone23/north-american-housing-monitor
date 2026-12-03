@@ -1,0 +1,277 @@
+{
+ "_note": "Curated policy database. Every date and limit below was read from the official source listed for it (checked 2026-12-03). Fields marked null were not stated in the official source read; they are left empty rather than filled from news coverage. Bank of Canada rate decisions are generated automatically from the policy-rate series.",
+ "policies": [
+  {
+   "id": "osfi_mqr_2021",
+   "name": "OSFI minimum qualifying rate (stress test) for uninsured mortgages: greater of contract rate + 2% or 5.25%",
+   "jurisdiction": "Federal (OSFI)",
+   "geography": "Canada",
+   "type": "Macroprudential (tightening)",
+   "announced": "2021-05-20",
+   "legislated": null,
+   "effective": "2021-06-01",
+   "expires": null,
+   "eligibility": "Uninsured mortgages (down payment of 20% or more) at federally regulated lenders.",
+   "max_benefit": null,
+   "fiscal_cost": null,
+   "objective": "Ensure borrowers can withstand higher rates.",
+   "status": "Archived OSFI release; OSFI reviews the rate at least annually each December. Current setting not re-verified here.",
+   "sources": [
+    "https://www.osfi-bsif.gc.ca/en/news/amendments-minimum-qualifying-rate-uninsured-mortgages"
+   ],
+   "verification": "verified (dates)"
+  },
+  {
+   "id": "foreign_buyer_ban",
+   "name": "Prohibition on the Purchase of Residential Property by Non-Canadians Act (foreign buyer ban)",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Demand restriction",
+   "announced": null,
+   "legislated": "2022",
+   "effective": "2023-01-01",
+   "expires": "2027-01-01",
+   "eligibility": "Foreign commercial enterprises and people who are not Canadian citizens or permanent residents are prohibited from buying residential property.",
+   "max_benefit": null,
+   "fiscal_cost": null,
+   "objective": "Reserve housing for people living in Canada.",
+   "status": "Original expiry January 1, 2025 extended to January 1, 2027 (announced 2024-02-04). On 2026-11-16 the government proposed a further two-year extension, to January 1, 2029, for existing homes only (see 'Foreign buyer ban extension to 2029, proposed'). Until that legislation passes, the law in force expires 2027-01-01.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2024/02/government-announces-two-year-extension-to-ban-on-foreign-ownership-of-canadian-housing.html",
+    "https://laws-lois.justice.gc.ca/eng/acts/P-25.2/20230101/P1TT3xt3.html"
+   ],
+   "verification": "verified (expiry dates, legislation year); effective date from the Act's consolidation dated 2023-01-01"
+  },
+  {
+   "id": "foreign_buyer_ban_ext_2029",
+   "name": "Foreign buyer ban extension to 2029 with new-home exemption (proposed, Budget 2026)",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Demand restriction",
+   "announced": "2026-11-16",
+   "legislated": "Proposed: urgent legislative proposals; new-home exemption to follow by a regulatory process 'in short order'.",
+   "effective": null,
+   "expires": "2029-01-01",
+   "eligibility": "Ban would continue for existing residential properties; new residential properties to be exempted by regulation.",
+   "max_benefit": null,
+   "fiscal_cost": null,
+   "objective": "Extend the prohibition on foreign purchases of existing homes while allowing foreign purchases of new homes.",
+   "status": "Proposed, not yet law. Effective date of the extension not stated.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2026/11/government-of-canada-tables-plan-to-ease-grocery-costs-support-homeownership-and-encourage-new-home-construction.html",
+    "https://budget.canada.ca/2026/report-rapport/anx3-en.html"
+   ],
+   "verification": "verified from the Finance Canada news release dated 2026-11-16 (extension date, new-home exemption); fiscal cost not stated"
+  },
+  {
+   "id": "fhsa",
+   "name": "Tax-free First Home Savings Account (FHSA)",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Demand subsidy (tax-advantaged saving)",
+   "announced": null,
+   "legislated": null,
+   "effective": "2023-04-01",
+   "expires": null,
+   "eligibility": "Canadian residents aged 18-71 saving for a first home.",
+   "max_benefit": "$8,000 per year, $40,000 lifetime contribution limit; contributions deductible, qualifying withdrawals tax-free.",
+   "fiscal_cost": null,
+   "objective": "Help Canadians save for a first home.",
+   "status": "In force. Offered by financial institutions since April 1, 2023.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2023/08/canadians-can-save-for-their-first-home-with-new-tax-free-first-home-savings-account.html"
+   ],
+   "verification": "verified"
+  },
+  {
+   "id": "hbp_60k",
+   "name": "Home Buyers' Plan withdrawal limit raised from $35,000 to $60,000",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Demand subsidy",
+   "announced": "2024-04-11",
+   "legislated": null,
+   "effective": null,
+   "expires": null,
+   "eligibility": "First-time home buyers withdrawing from RRSPs.",
+   "max_benefit": "$60,000 RRSP withdrawal (up from $35,000); repayment grace period extended by 3 years for withdrawals from 2022-01-01 to 2025-12-31.",
+   "fiscal_cost": null,
+   "objective": "Put home ownership back within reach.",
+   "status": "Budget 2024 measure (budget tabled 2024-04-16). Effective date not stated in the release read.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2024/04/putting-home-ownership-back-within-reach-and-supporting-canadian-homeowners.html"
+   ],
+   "verification": "verified (announcement, limits); effective date not verified"
+  },
+  {
+   "id": "amort30_newbuild_fthb",
+   "name": "30-year insured amortizations for first-time buyers of newly built homes",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Credit loosening",
+   "announced": "2024-04-11",
+   "legislated": null,
+   "effective": "2024-08-01",
+   "expires": null,
+   "eligibility": "First-time home buyers purchasing newly built homes with insured mortgages.",
+   "max_benefit": "Amortization extended from 25 to 30 years.",
+   "fiscal_cost": null,
+   "objective": "Lower monthly payments and support new construction.",
+   "status": "In force; superseded/broadened on 2024-12-15.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2024/04/putting-home-ownership-back-within-reach-and-supporting-canadian-homeowners.html",
+    "https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html"
+   ],
+   "verification": "verified"
+  },
+  {
+   "id": "osfi_switch_renewal",
+   "name": "OSFI removes stress test at renewal for uninsured borrowers switching federally regulated lenders",
+   "jurisdiction": "Federal (OSFI)",
+   "geography": "Canada",
+   "type": "Credit loosening",
+   "announced": "2024-11-21",
+   "legislated": null,
+   "effective": "2024-11-21",
+   "expires": null,
+   "eligibility": "Uninsured mortgage holders switching lenders at renewal (straight switch).",
+   "max_benefit": null,
+   "fiscal_cost": null,
+   "objective": "Increase competition at renewal.",
+   "status": "Date as reported in the Department of Finance release of 2024-12-15; OSFI's own notice not read.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2024/12/boldest-mortgage-reforms-in-decades-come-into-force-today.html"
+   ],
+   "verification": "verified via Finance release (secondary official source)"
+  },
+  {
+   "id": "amort30_all_fthb",
+   "name": "30-year insured amortizations for all first-time buyers and all buyers of new builds",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Credit loosening",
+   "announced": "2024-09-16",
+   "legislated": null,
+   "effective": "2024-12-15",
+   "expires": null,
+   "eligibility": "All first-time home buyers and all buyers of new builds (insured mortgages).",
+   "max_benefit": "Amortization extended from 25 to 30 years.",
+   "fiscal_cost": null,
+   "objective": "Lower monthly payments to unlock homeownership.",
+   "status": "In force since 2024-12-15.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html",
+    "https://www.canada.ca/en/department-finance/news/2024/12/boldest-mortgage-reforms-in-decades-come-into-force-today.html"
+   ],
+   "verification": "verified"
+  },
+  {
+   "id": "insured_cap_15m",
+   "name": "Insured mortgage price cap raised from $1 million to $1.5 million",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Credit loosening",
+   "announced": "2024-09-16",
+   "legislated": null,
+   "effective": "2024-12-15",
+   "expires": null,
+   "eligibility": "Buyers with less than 20% down payment on homes up to $1.5 million.",
+   "max_benefit": "Example in release: minimum down payment on a $1.4M home up to $165,000 lower.",
+   "fiscal_cost": null,
+   "objective": "Help more Canadians qualify with less than 20% down. Cap had not been adjusted since 2012.",
+   "status": "In force since 2024-12-15.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2024/12/boldest-mortgage-reforms-in-decades-come-into-force-today.html"
+   ],
+   "verification": "verified"
+  },
+  {
+   "id": "fthb_gst_rebate",
+   "name": "Federal First-Time Home Buyers' (FTHB) GST rebate on new homes",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Demand subsidy (new homes)",
+   "announced": "2025-05-27",
+   "legislated": "Bill C-4 (45th Parl., 1st Sess.) per PBO; royal assent not confirmed in sources read",
+   "effective": "2025-05-27",
+   "expires": "2031-01-01",
+   "eligibility": "First-time buyers (18+, citizen/PR, not lived in an owned home in the current or prior 4 calendar years) buying a new home from a builder as primary residence; agreement of purchase and sale on or after 2025-05-27 and before 2031; construction begins before 2031 and substantially completed before 2036. Once per lifetime.",
+   "max_benefit": "Up to $50,000 (full GST up to $1M; linear phase-out between $1M and $1.5M; none at $1.5M+).",
+   "fiscal_cost": "$3.9B in tax savings over five years from 2025-26 (Finance); $1.9B over 6 years (PBO; different basis).",
+   "objective": "Lower the upfront cost of a new home for young Canadians and spur construction.",
+   "status": "CRA page states applications are open.",
+   "sources": [
+    "https://www.canada.ca/en/department-finance/news/2025/05/gst-relief-for-first-time-home-buyers-on-new-homes-valued-up-to-15-million.html",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html",
+    "https://www.pbo-dpb.ca/en/publications/RP-2526-001-S--introducing-gst-rebates-first-time-home-buyers--remboursement-tps-acheteurs-une-premiere-habitation"
+   ],
+   "verification": "verified; Finance and PBO cost estimates differ and are both shown"
+  },
+  {
+   "id": "on_fthb_hst",
+   "name": "Ontario first-time home buyers' rebate of the provincial HST portion on new homes",
+   "jurisdiction": "Ontario",
+   "geography": "Ontario",
+   "type": "Demand subsidy (new homes)",
+   "announced": "2025-10-28",
+   "legislated": "Requires federal regulations to come into force (2026 Ontario Budget).",
+   "effective": "2025-03-20",
+   "expires": "2031-01-01",
+   "eligibility": "First-time buyers of new homes as primary residence; agreements on or after 2025-03-20 (originally 2025-05-27 in the 2025 Fall Statement) and before 2031. Follows federal FTHB eligibility.",
+   "max_benefit": "Up to $80,000 of provincial HST relief (full 8% provincial portion up to $1M; reduced between $1M and $1.5M; $24,000 at $1.35M+ per 2025 Fall Statement).",
+   "fiscal_cost": "2025 Fall Statement: $35M (2025-26), $190M (2026-27), $245M (2027-28). 2026 Budget table shows $15M (2025-26) for the expansion line.",
+   "objective": "Mirror the federal FTHB rebate and provide relief for first-time buyers of new homes.",
+   "status": "CRA page states the Ontario FTHB rebate is available. Eligibility start date was moved back to 2025-03-20 in the 2026 Budget.",
+   "sources": [
+    "https://budget.ontario.ca/2025/fallstatement/chapter-1b-costs.html",
+    "https://budget.ontario.ca/2025/fallstatement/annex.html",
+    "https://budget.ontario.ca/2026/chapter-1b-costs.html",
+    "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html"
+   ],
+   "verification": "verified; parameters changed between 2025 Fall Statement and 2026 Budget"
+  },
+  {
+   "id": "on_enhanced_nhr_2026",
+   "name": "Ontario enhanced HST new housing rebate for all buyers (one year)",
+   "jurisdiction": "Ontario",
+   "geography": "Ontario",
+   "type": "Demand subsidy (new homes)",
+   "announced": "2026-03-26",
+   "legislated": "Proposed; requires federal regulatory changes (2026 Budget).",
+   "effective": "2026-04-01",
+   "expires": "2027-03-31",
+   "eligibility": "All buyers of new homes (primary residence, or residential rental property via the rental rebate); agreement with builder 2026-04-01 to 2027-03-31; construction begins by 2028-12-31; substantially complete by 2031-12-31.",
+   "max_benefit": "Up to $80,000 for homes up to $1M, maintained to $1.5M, reduced above that; $24,000 continues at $1.85M+. Ontario says up to $130,000 combined federal + provincial relief with the Ontario New Home Affordability Payment.",
+   "fiscal_cost": "$1,365M in 2026-27 (2026 Budget Annex Table A.1).",
+   "objective": "Address housing affordability and the affordability of new homes.",
+   "status": "Temporary one-year window. Existing NHR/NRRPR proposed to end after the enhancement period.",
+   "sources": [
+    "https://budget.ontario.ca/2026/chapter-1b-costs.html",
+    "https://budget.ontario.ca/2026/annex.html",
+    "https://www.ontario.ca/page/ontario-new-home-affordability-payment"
+   ],
+   "verification": "verified from 2026 Budget; announcement date = budget publication date"
+  },
+  {
+   "id": "cra_mortgage_income_verification",
+   "name": "CRA income verification service for mortgage lenders and insurers (proposed, Budget 2026)",
+   "jurisdiction": "Federal",
+   "geography": "Canada",
+   "type": "Mortgage underwriting / fraud prevention",
+   "announced": "2026-11-16",
+   "legislated": "Proposed amendment to the Canada Revenue Agency Act.",
+   "effective": null,
+   "expires": null,
+   "eligibility": "Mortgage lenders and insurers that enter into agreements with the CRA.",
+   "max_benefit": null,
+   "fiscal_cost": null,
+   "objective": "Strengthen income verification in mortgage underwriting.",
+   "status": "Proposed, not yet law.",
+   "sources": [
+    "https://budget.canada.ca/2026/report-rapport/anx3-en.html",
+    "https://budget.canada.ca/2026/report-rapport/chap3-en.html"
+   ],
+   "verification": "verified from Budget 2026 Annex 3 text; announced date taken as the Budget news release date (2026-11-16)"
+  }
+ ]
+}

@@ -15,9 +15,16 @@ const NAV = [
     ['compare','Canada vs. U.S. Cycle Overlay'],
     ['risk','Housing Bubble Risk Index'],
   ]],
+  ['Canadian housing detail', [
+    ['supply','Housing Supply'],
+    ['rental','Rental Market'],
+    ['regional','Regional Markets'],
+    ['policy','Government Intervention Tracker'],
+  ]],
   ['Tools', [
     ['explorer','Chart Explorer'],
     ['stress','Mortgage Stress Test'],
+    ['invest','Rental Property Calculator'],
   ]],
   ['Operations', [
     ['sources','Data Sources & Methodology'],
@@ -36,7 +43,7 @@ const pctColor = (v, dir) => { if (v == null || !dir) return C.muted; const r = 
 
 // ---------------- data transforms (for charts & explorer) ----------------
 function pts(k) { const s = S(k); return s ? s.dates.map((d, i) => [d, s.values[i]]) : []; }
-function periodsPerYear(k) { const f = S(k).meta.chart_freq || S(k).meta.freq; return f === 'Q' ? 4 : 12; }
+function periodsPerYear(k) { const f = S(k).meta.chart_freq || S(k).meta.freq; return f === 'A' ? 1 : f === 'Q' ? 4 : 12; }
 function transform(k, mode, base) {
   const p = pts(k); const n = periodsPerYear(k); const x = p.map(a => a[0]); const v = p.map(a => a[1]);
   const lag = (j) => v.map((a, i) => i >= j && v[i - j] ? (a / v[i - j] - 1) * 100 : null);
@@ -79,8 +86,10 @@ function recessionShapes(start) {
   if (s0) out.push([s0, r.dates[r.dates.length - 1]]);
   return out.filter(a => !start || a[1] >= start).map(([a, b]) => ({type: 'rect', xref: 'x', yref: 'paper', x0: a, x1: b, y0: 0, y1: 1, fillcolor: 'rgba(154,168,188,.10)', line: {width: 0}, layer: 'below'}));
 }
-function eventShapes(country, start) {
-  return (D.events || []).filter(e => e.country === country && (!start || e.date >= start)).map(e => ({type: 'line', xref: 'x', yref: 'paper', x0: e.date, x1: e.date, y0: 0, y1: 1, line: {color: 'rgba(242,169,59,.35)', width: 1, dash: 'dot'}}));
+function eventShapes(which, start) {
+  const pol = which === 'policy';
+  return (D.events || []).filter(e => (pol ? e.kind === 'policy' && e.label.endsWith('in effect') : !e.kind && e.country === which) && (!start || e.date >= start))
+    .map(e => ({type: 'line', xref: 'x', yref: 'paper', x0: e.date, x1: e.date, y0: 0, y1: 1, line: {color: pol ? 'rgba(169,139,255,.55)' : 'rgba(242,169,59,.35)', width: 1, dash: 'dot'}}));
 }
 function lineChart(el, keys, opts = {}) {
   const traces = keys.filter(k => S(k)).map((k, i) => {
@@ -92,6 +101,7 @@ function lineChart(el, keys, opts = {}) {
   const shapes = [];
   if (opts.recessions) shapes.push(...recessionShapes(opts.start));
   if (opts.events) shapes.push(...eventShapes(opts.events, opts.start));
+  if (opts.policy) shapes.push(...eventShapes('policy', opts.start));
   if (opts.hline != null) shapes.push({type: 'line', xref: 'paper', x0: 0, x1: 1, y0: opts.hline, y1: opts.hline, line: {color: '#55657f', width: 1, dash: 'dash'}});
   const lay = baseLayout({shapes, yaxis: {gridcolor: C.grid, title: {text: opts.ytitle || '', font: {size: 11}}}});
   if (opts.y2) lay.yaxis2 = {overlaying: 'y', side: 'right', showgrid: false, title: {text: opts.y2title || '', font: {size: 11}}};
@@ -170,8 +180,10 @@ PAGES.overview = () => {
     ['ca_gdp_yoy', 'Real GDP growth, y/y', {unit: '%', noPct: true}],
     ['ca_cpi_yoy', 'CPI inflation, y/y', {unit: '%', noPct: true, dec: 1}],
     ['ca_gov5', 'GoC 5-year bond yield', {unit: '%', noPct: true}],
+    ['r_ca_mos_new', 'Months of unsold new inventory (CMAs)', {noPct: true, dec: 1}],
+    ['r_ca_vacancy', 'Rental vacancy rate (CMAs, Oct.)', {unit: '%', noPct: true, dec: 1}],
   ];
-  const missing = ['National MLS benchmark and average home prices (CREA)', 'Monthly home sales, MoM / YoY (CREA)', 'Sales-to-new-listings ratio and months of inventory (CREA)', 'CBA 90+ day mortgage arrears (TransUnion-based arrears shown instead)', 'New-home sales (CMHC / BILD / Urbanation)'];
+  const missing = ['National MLS benchmark and average home prices, home sales, sales-to-new-listings ratio and months of resale inventory (CREA: republication needs CREA\'s written consent)', 'CBA 90+ day mortgage arrears (TransUnion-based arrears shown instead)', 'New-home and pre-construction sales (BILD / Altus / Urbanation, licensed)'];
   return `
   <div class="pagehead"><div><h1>Executive Overview</h1><p>${esc(sm.headline)}</p></div></div>
   <div class="hero">
@@ -507,40 +519,34 @@ PAGES.checklist = () => {
   const L = (cls, items) => `<ul class="check">${items.map(i => `<li class="${cls}">${esc(i)}</li>`).join('')}</ul>`;
   return `<div class="pagehead"><div><h1>Development Checklist</h1><p>What works today, what is next, and the known limits of the data.</p></div></div>
   <div class="grid g2">
-    <div class="panel"><h2>Phase 1: completed</h2>${L('done', [
-      'Automated retrieval: Bank of Canada Valet, Statistics Canada WDS (incl. CMHC starts and mortgage-rate tables), FRED (U.S. + BIS cross-country series)',
-      `${D.health.series_total} official series, ${Object.values(D.series).filter(s => s.meta.derived).length} derived indicators, longest histories available from each source`,
-      'Data registry with identifiers, source titles, frequency, units, SA status, coverage, licence',
-      'Stored history as CSV with revision log; validation for duplicates, gaps, abnormal changes and staleness',
-      'KPI cards: latest, previous, change, y/y, historical average, percentile, trend, date, source, risk class',
-      'Canadian and U.S. chart libraries with recession shading (U.S.) and data-derived BoC rate-change markers',
-      'Initial Housing Bubble Risk Index (CA and U.S.) with coverage rule, confidence, contributions, sub-indices and custom weights',
-      'Peak-aligned Canada vs. U.S. cycle overlay with custom reference dates; comparison table with comparability flags',
-      'Chart Explorer: y/y, period, 3/6-month, 12-month change, moving averages, rolling z-score, percentile, drawdown, rebasing, CSV/PNG export',
-      'Mortgage renewal stress-test calculator',
-      'Rule-based executive summary separating facts from interpretation',
-      'System health page',
+    <div class="panel"><h2>Completed</h2>${L('done', [
+      'Phase 1: automated retrieval from Bank of Canada Valet, Statistics Canada WDS and FRED, data registry, revision log, validation, KPI cards, chart libraries, risk index, Canada vs. U.S. overlay, chart explorer, mortgage stress test, system health, daily GitHub Actions refresh and Pages deployment',
+      `Phase 2: ${D.health.series_total} official series and ${Object.values(D.series).filter(s => s.meta.derived).length} derived indicators`,
+      'Phase 2: CMHC supply (starts by type, completions, under construction, unsold completed inventory, absorptions, months of unsold new inventory)',
+      'Phase 2: rental market (CMHC vacancy and average rents by metro, StatCan asking vs. paid rents, rent inflation, price-to-rent)',
+      'Phase 2: regional markets for 4 provinces and 6 metros with percentile-shaded heatmap and regional breadth indicator',
+      'Phase 2: Government Intervention Tracker with 11 officially verified measures, expiry countdowns, policy markers on charts and before/after event windows with controls',
+      'Phase 2: TransUnion mortgage, credit-card and household arrears (Bank of Canada Financial Vulnerability Indicators)',
+      'Phase 2: rental property cash-flow and yield calculator',
+      'Risk index supply/demand category now populated from CMHC new-home inventory; rental category adds vacancy',
     ])}</div>
     <div class="panel"><h2>Outstanding</h2>${L('todo', [
-      'Phase 1 ops: public GitHub repository, daily GitHub Actions refresh and GitHub Pages hosting (awaiting authorisation)',
-      'Phase 2: CREA national/regional sales, listings, SNLR, MOI, benchmark prices (licensing to be checked; manual-import workflow if no permitted feed)',
-      'Phase 2: CMHC rental market survey (vacancy, rents), completions, under construction, unabsorbed inventory',
-      'Phase 2: TRREB/GTA, BILD/Altus new-home sales, Urbanation condo data (licensed: manual import)',
-      'Phase 2: CBA mortgage arrears, OSB insolvencies, OSFI/bank disclosures',
-      'Phase 2: Government Intervention Tracker with officially verified policy dates; Ontario HST rebate case study',
-      'Phase 3: Housing Bubble Similarity Index, Time Machine with ALFRED vintages, leading-indicator sequencing, backtests, regional breadth',
-      'Phase 3: banking-system monitor and Canada/U.S. structural-differences module, scenario analysis',
-      'Phase 4: monthly PDF research report, email alerts, release calendar, policy-expiry countdowns',
+      'CREA resale data (sales, new listings, SNLR, months of inventory, MLS HPI): needs CREA written consent for public display; private manual-import option possible',
+      'BILD/Altus new-home and pre-construction sales, Urbanation condo data, TRREB GTA data: licensed, need permission',
+      'OSB consumer insolvencies, OSFI/bank quarterly disclosures, chartered-bank insured vs. uninsured mortgages, mortgage renewal wall',
+      'Phase 3: Housing Bubble Similarity Index, Time Machine with ALFRED vintages, leading-indicator sequencing, backtests, valuation gap model, banking monitor, structural-differences module, scenario analysis',
+      'Phase 4: monthly PDF research report, email alerts, release calendar, AI commentary',
     ])}</div>
     <div class="panel"><h2>Data limitations</h2>${L('lim', [
-      'No free national resale sales, listings or MLS HPI feed for Canada (CREA data are licensed). The Canadian supply/demand risk category is empty, and coverage is reported accordingly.',
-      'Canadian national price level uses BIS residential property prices (quarterly), and StatCan NHPI covers new homes only.',
+      'CREA terms prohibit publishing MLS statistics or HPI in charts without prior written consent, so Canadian resale activity is absent. The supply/demand score reflects new-home inventory only.',
+      'Canadian national price level uses BIS residential property prices (quarterly); StatCan NHPI covers new homes only.',
+      'CMHC completions and units under construction are only still published for CMAs (StatCan stopped the all-areas and provincial series in Dec 2022).',
+      'Asking and paid rents are StatCan experimental estimates from 2019; there is no all-CMA paid-rent aggregate.',
+      'CMHC vacancy and average rents are annual (October survey), so they lag by up to a year.',
+      'Mortgage arrears (TransUnion) begin in 2015, so their percentiles rest on a short history.',
       'NAR existing-home sales on FRED cover only the latest ~13 months.',
-      'Canadian unemployment runs ~1 pp above a U.S.-concept rate; mortgage debt-service ratios use different definitions in each country.',
-      'Risk index history uses revised data; real-time vintages are not yet used.',
-      'Building permits table 34-10-0292 starts in 2018.',
-      'Posted 5-year mortgage rates overstate typical contract rates.',
-      'No official Canadian recession dating is available by API, so only U.S. charts are shaded.',
+      'Event windows around policies are descriptive; they cannot separate policy effects from rate cuts, unemployment and population changes.',
+      'Risk index history uses revised data, not real-time vintages.',
     ])}</div>
     <div class="panel"><h2>Operational notes</h2>${L('op', [
       'Pipeline: python pipeline/build.py fetches all sources and rebuilds site/data/dashboard.json.',
@@ -548,6 +554,156 @@ PAGES.checklist = () => {
       'No API keys are required for Phase 1. A free FRED API key would add series metadata and ALFRED vintages later.',
     ])}</div>
   </div>`;
+};
+
+
+// ================= Phase 2 pages =================
+const REG = [['ca','Canada'],['on','Ontario'],['qc','Quebec'],['ab','Alberta'],['bc','British Columbia'],['tor','Toronto'],['van','Vancouver'],['mtl','Montréal'],['cgy','Calgary'],['edm','Edmonton'],['ott','Ottawa-Gatineau']];
+const METROS = REG.filter(r => ['tor','van','mtl','cgy','edm','ott'].includes(r[0]));
+const SUPPLY_CHARTS = [
+  ['Construction pipeline', [
+    ['sp1', 'Housing starts, SAAR (thousands), with policy effective dates', ['ca_starts'], {policy: true, start: '2000-01-01'}],
+    ['sp2', 'All CMAs: 12-month completions vs. 12-month starts', ['r_ca_compl_12m', 'r_ca_start_12m'], {legend: true, names: ['Completions, 12-mo total (CMAs)', 'Starts, 12-mo total (Canada, centres 10k+)']}],
+    ['sp3', 'Units under construction, all CMAs', ['r_ca_under'], {}],
+    ['sp4', 'Starts by type, Canada (12-month totals)', ['ca_starts_single', 'ca_starts_multi'], {legend: true, mode: 'ma12', names: ['Single-detached (12m avg)', 'Multiples (12m avg)']}],
+  ]],
+  ['Unsold new inventory', [
+    ['sp5', 'Months of unsold new inventory: all CMAs and major metros', ['r_ca_mos_new', 'r_tor_mos_new', 'r_van_mos_new', 'r_cgy_mos_new', 'r_edm_mos_new', 'r_mtl_mos_new', 'r_ott_mos_new'], {legend: true, start: '1995-01-01', policy: true}],
+    ['sp6', 'Unabsorbed newly completed units, all CMAs', ['r_ca_unabs', 'ca_unocc_new'], {legend: true, names: ['Unabsorbed (completed, unsold)', 'Newly completed and unoccupied']}],
+    ['sp7', 'Toronto: unsold completed new homes and absorptions', ['r_tor_unabs', 'r_tor_absorb'], {legend: true, policy: true, start: '2010-01-01'}],
+    ['sp8', 'Housing starts per 1,000 residents vs. population growth', ['ca_starts_pc', 'ca_pop_yoy'], {legend: true, y2: ['ca_pop_yoy'], y2title: 'pop. growth %', start: '1990-01-01'}],
+  ]],
+];
+PAGES.supply = () => chartsPage('Housing Supply', 'CMHC starts, completions, units under construction and newly completed but unsold inventory (via Statistics Canada). Purple dotted lines mark the effective dates of tracked government interventions. Months of unsold inventory = unabsorbed completed units divided by average monthly absorptions over the past year.', SUPPLY_CHARTS, [
+  ['ca_starts', 'Housing starts (SAAR)', {units: 'k', dec: 1}], ['r_ca_compl_12m', 'Completions, last 12 months (CMAs)', {dec: 0}],
+  ['r_ca_under', 'Under construction (CMAs)', {dec: 0}], ['r_ca_unabs', 'Unsold completed new homes (CMAs)', {dec: 0}],
+  ['r_ca_mos_new', 'Months of unsold new inventory (CMAs)', {noPct: true, dec: 1}], ['r_tor_unabs', 'Unsold completed new homes, Toronto', {dec: 0}]]);
+PAGES.supply.after = () => chartsAfter(SUPPLY_CHARTS);
+
+const RENT_CHARTS = [
+  ['Vacancy and rents', [
+    ['rt1', 'Rental vacancy rate, purpose-built apartments (October survey), %', ['r_ca_vacancy', 'r_tor_vacancy', 'r_van_vacancy', 'r_mtl_vacancy', 'r_cgy_vacancy', 'r_edm_vacancy', 'r_ott_vacancy'], {legend: true, start: '1990-01-01'}],
+    ['rt2', 'Average 2-bedroom rent, existing tenants (October survey), $', ['r_tor_rent2', 'r_van_rent2', 'r_mtl_rent2', 'r_cgy_rent2', 'r_edm_rent2', 'r_ott_rent2'], {legend: true}],
+    ['rt3', 'Asking vs. paid rent, 2-bedroom apartment, Toronto and Vancouver ($)', ['r_tor_ask2', 'r_tor_paid2', 'r_van_ask2', 'r_van_paid2'], {legend: true}],
+    ['rt4', 'Asking rent y/y, 2-bedroom apartment, % (new listings)', ['r_ca_ask2_yoy', 'r_tor_ask2_yoy', 'r_van_ask2_yoy', 'r_cgy_ask2_yoy', 'r_mtl_ask2_yoy'], {legend: true, hline: 0}],
+  ]],
+  ['Rents vs. prices', [
+    ['rt5', 'CPI rent inflation, Canada, y/y %', ['ca_rent_yoy'], {hline: 0, start: '1990-01-01'}],
+    ['rt6', 'Price-to-rent index (BIS prices / CPI rent, long-run avg = 100)', ['ca_ptr'], {hline: 100}],
+  ]],
+];
+PAGES.rental = () => chartsPage('Rental Market', 'CMHC Rental Market Survey (annual, October) for vacancy and existing-tenant rents; Statistics Canada experimental asking and paid rents from listings (quarterly, from 2019). Asking rents show the market for new tenancies; paid rents show what sitting tenants pay.', RENT_CHARTS, [
+  ['r_ca_vacancy', 'Vacancy rate, all CMAs', {unit: '%', noPct: true, dec: 1}], ['r_tor_vacancy', 'Vacancy rate, Toronto', {unit: '%', noPct: true, dec: 1}],
+  ['r_ca_ask2', 'Asking rent, 2-bed apt, all CMAs', {dec: 0}], ['r_tor_ask2', 'Asking rent, 2-bed apt, Toronto', {dec: 0}],
+  ['ca_rent_yoy', 'CPI rent, y/y', {unit: '%', noPct: true, dec: 1}], ['ca_ptr', 'Price-to-rent index', {dec: 1}]]) +
+  `<p class="note">Rent-to-income by metro and CMHC purpose-built rental completions are not yet available as free time series; see the checklist. Use the <a href="#invest">Rental Property Calculator</a> for cash-flow and yield.</p>`;
+PAGES.rental.after = () => chartsAfter(RENT_CHARTS);
+
+// ---- regional ----
+let regSel = 'tor';
+const HEAT = [
+  ['r_{}_nhpi_yoy', 'New home prices y/y %', 'safe', 1],
+  ['r_{}_nhpi_dd', 'New home prices % from peak', 'safe', 1],
+  ['r_{}_unrate', 'Unemployment %', 'risk', 1],
+  ['r_{}_ur_chg12', 'Unemployment 12m chg pp', 'risk', 1],
+  ['r_{}_start_12m_yoy', 'Starts 12m total y/y %', null, 1],
+  ['r_{}_mos_new', 'Months unsold new inventory', 'risk', 1],
+  ['r_{}_unabs_yoy', 'Unsold inventory y/y %', 'risk', 0],
+  ['r_{}_vacancy', 'Rental vacancy %', 'risk', 1],
+  ['r_{}_ask2_yoy', 'Asking rent y/y %', 'safe', 1],
+];
+function heatCell(k, dir, dec) {
+  const s = S(k); if (!s || !s.stats) return '<td class="n na">n/a</td>';
+  const st = s.stats; const p = st.percentile; const col = pctColor(p, dir);
+  const bg = dir && p != null ? `background:color-mix(in srgb, ${col} ${Math.round(Math.abs((dir === 'risk' ? p : 100 - p) - 50) * 0.7)}%, transparent)` : '';
+  return `<td class="n" style="${bg}" title="${esc(s.meta.name)} · ${esc(ym(st.latest_date))} · percentile ${fmt(p, 0)}">${fmt(st.latest, dec)}</td>`;
+}
+PAGES.regional = () => {
+  const B = D.breadth || {};
+  return `<div class="pagehead"><div><h1>Regional Markets</h1><p>Provinces and major metros. Cells are shaded by each series' historical percentile in its risk direction (red = historically weak/risky, green = historically strong). Provincial and metro values are never shown as national data.</p></div></div>
+  <div class="panel scroll"><table><thead><tr><th>Region</th>${HEAT.map(h => `<th>${esc(h[1])}</th>`).join('')}</tr></thead>
+  <tbody>${REG.map(([c, n]) => `<tr><td><a href="#regional" data-r="${c}" class="regpick">${esc(n)}${c === 'ca' ? ' <span class="note">(CMAs for inventory/vacancy)</span>' : ''}</a></td>${HEAT.map(h => heatCell(h[0].replace('{}', c), h[2], h[3])).join('')}</tr>`).join('')}</tbody></table>
+  <p class="note">New home prices are the StatCan New Housing Price Index (builders' prices), not resale prices. Unemployment is a 3-month moving average. Vacancy is the latest October CMHC survey. Ottawa NHPI is the Ontario part only.</p></div>
+  <div class="section panel"><h2>Housing market breadth</h2><div class="sub">Share of the 10 provinces and metros showing each kind of weakness. Rising breadth means weakness is spreading rather than isolated.</div>
+    <div class="grid g4" style="margin-bottom:8px">${Object.values(B).map(b => `<div class="out"><span>${esc(b.label)}</span><b>${fmt(b.values[b.values.length - 1], 0)}%</b><span>${esc(b.latest_date)} · ${b.regions} regions</span></div>`).join('')}</div>
+    <div class="chart" id="breadthChart"></div></div>
+  <div class="section"><div class="pagehead"><h2>Region detail</h2><select id="regSel">${REG.map(([c, n]) => `<option value="${c}" ${c === regSel ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+    <div class="grid g2" id="regCharts"></div></div>`;
+};
+PAGES.regional.after = () => {
+  const B = D.breadth || {};
+  Plotly.newPlot('breadthChart', Object.values(B).map((b, i) => ({x: b.dates, y: b.values, name: b.label, mode: 'lines', line: {color: PALETTE[i], width: 1.8}})), baseLayout({yaxis: {range: [0, 100], gridcolor: C.grid, title: {text: '% of regions', font: {size: 11}}}, xaxis: {gridcolor: C.grid, range: ['2005-01-01', new Date().toISOString().slice(0, 10)]}}), CFG);
+  const draw = () => {
+    const c = regSel, n = REG.find(r => r[0] === c)[1];
+    const defs = [
+      [`rc1`, `New Housing Price Index, ${n}`, [`r_${c}_nhpi`], {policy: c === 'on' || c === 'tor' || c === 'ott'}],
+      [`rc2`, `Unemployment rate (3-month avg), ${n}`, [`r_${c}_unrate`], {}],
+      [`rc3`, `Housing starts, 12-month total, ${n}`, [`r_${c}_start_12m`], {policy: c === 'on' || c === 'tor'}],
+      [`rc4`, `Completions and under construction, ${n}`, [`r_${c}_compl_12m`, `r_${c}_under`], {legend: true}],
+      [`rc5`, `Months of unsold new inventory, ${n}`, [`r_${c}_mos_new`], {policy: c === 'tor' || c === 'ott'}],
+      [`rc6`, `Rental vacancy (%) and asking rent y/y (%), ${n}`, [`r_${c}_vacancy`, `r_${c}_ask2_yoy`], {legend: true, hline: 0}],
+    ].filter(d => d[2].some(k => S(k)));
+    $('#regCharts').innerHTML = defs.map(d => chartCard(d[0], d[1], d[2], d[3])).join('') || '<p class="note">No series for this region.</p>';
+    defs.forEach(d => lineChart(d[0], d[2].filter(k => S(k)), d[3]));
+  };
+  draw();
+  $('#regSel').onchange = e => { regSel = e.target.value; draw(); };
+  document.querySelectorAll('.regpick').forEach(a => a.onclick = ev => { ev.preventDefault(); regSel = a.dataset.r; $('#regSel').value = regSel; draw(); $('#regSel').scrollIntoView({behavior: 'smooth'}); });
+};
+
+// ---- government intervention tracker ----
+let polSel = 'fthb_gst_rebate';
+const daysUntil = d => Math.round((new Date(d) - new Date()) / 864e5);
+PAGES.policy = () => {
+  const P = D.policies; const items = P.items.slice().sort((a, b) => (a.effective || a.announced || '').localeCompare(b.effective || b.announced || ''));
+  const upcoming = items.filter(p => p.expires && daysUntil(p.expires) > 0).sort((a, b) => a.expires.localeCompare(b.expires));
+  const sel = items.find(p => p.id === polSel) || items[0]; const st = P.study.find(s => s.id === sel.id);
+  const boc = (D.events || []).filter(e => !e.kind);
+  return `<div class="pagehead"><div><h1>Government Intervention Tracker</h1><p>${esc(P.note)}</p></div></div>
+  <div class="grid g3">${upcoming.map(p => `<div class="out"><span>Expiry countdown</span><b style="color:${daysUntil(p.expires) < 180 ? C.amber : C.ink}">${daysUntil(p.expires)} days</b><span>${esc(p.name)} · ${esc(p.expires)}</span></div>`).join('')}
+    <div class="out"><span>Bank of Canada rate changes detected since 2010</span><b>${boc.length}</b><span>latest: ${esc(boc.length ? boc[boc.length - 1].label + ' (' + boc[boc.length - 1].date + ')' : 'n/a')}</span></div></div>
+  <div class="section panel scroll"><h2>Policy timeline</h2><table><thead><tr><th>Measure</th><th>Type</th><th>Jurisdiction</th><th>Announced</th><th>Effective</th><th>Expires</th><th>Verification</th></tr></thead>
+    <tbody>${items.map(p => `<tr><td><a href="#policy" class="polpick" data-p="${esc(p.id)}">${esc(p.name)}</a></td><td>${esc(p.type)}</td><td>${esc(p.jurisdiction)}</td><td class="n">${esc(p.announced || '—')}</td><td class="n">${esc(p.effective || '—')}</td><td class="n">${esc(p.expires || '—')}</td><td><span class="note">${esc(p.verification)}</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="grid g2 section">
+    <div class="panel"><h2>${esc(sel.name)}</h2>
+      <dl class="kv">
+      ${[['Jurisdiction', sel.jurisdiction], ['Geography', sel.geography], ['Type', sel.type], ['Announced', sel.announced], ['Legislative status', sel.legislated], ['Effective', sel.effective], ['Expires', sel.expires], ['Eligibility', sel.eligibility], ['Maximum benefit', sel.max_benefit], ['Estimated fiscal cost', sel.fiscal_cost], ['Stated objective', sel.objective], ['Status', sel.status]].map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b || 'not stated in official source read')}</dd>`).join('')}
+      </dl>
+      <p class="note">Official sources: ${sel.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, '').slice(0, 60))}…</a>`).join(' · ')}</p></div>
+    <div class="panel"><h2>Before and after the effective date</h2><div class="sub">Readings around ${esc(sel.effective || 'n/a')}. Housing series are y/y % changes (removes ordinary seasonality); controls are levels. Blank = not yet observed. Descriptive only: rate cuts, unemployment and population growth changed at the same time, so differences are not causal estimates.</div>
+      ${st ? `<div class="scroll"><table><thead><tr><th>Indicator</th>${st.offsets.map(o => `<th class="n">${o > 0 ? '+' : ''}${o}m</th>`).join('')}</tr></thead><tbody>${st.rows.map(r => `<tr><td>${esc(r.label)}</td>${r.values.map((v, i) => `<td class="n" style="${st.offsets[i] === 0 ? 'border-left:1px solid #33456a' : ''}">${v == null ? '' : fmt(v, 1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="note">No effective date recorded, so no event window.</p>'}
+    </div></div>
+  <div class="section">${chartCard('polChart', 'Ontario & Toronto new-home market with policy dates (purple = effective dates)', ['r_tor_unabs', 'r_on_start_12m', 'r_tor_nhpi'], {})}</div>
+  <div class="section panel"><h2>Ontario GST/HST rebate case study: what the data can and cannot show yet</h2><ul class="list">
+    <li>Tracked now: Toronto/Ontario new-home prices (NHPI), starts, completions, unsold completed inventory and absorptions, before and after each rebate date, with rates, unemployment and population growth as controls.</li>
+    <li>Not yet available: pre-construction and condo sales (BILD/Altus, Urbanation), resale sales (TRREB/CREA) and cancellations. These are licensed and cannot be republished on a public site without permission.</li>
+    <li>Ontario's one-year enhanced rebate for all buyers runs 2026-04-01 to 2027-03-31. A surge in agreements before the deadline followed by a drop would be evidence of pulled-forward demand; the countdown above tracks the deadline.</li></ul></div>`;
+};
+PAGES.policy.after = () => {
+  lineChart('polChart', ['r_tor_unabs', 'r_on_start_12m', 'r_tor_nhpi'], {legend: true, policy: true, start: '2018-01-01', y2: ['r_tor_nhpi'], y2title: 'NHPI'});
+  document.querySelectorAll('.polpick').forEach(a => a.onclick = ev => { ev.preventDefault(); polSel = a.dataset.p; render(); });
+};
+
+// ---- investment property / buy-vs-rent calculator ----
+PAGES.invest = () => {
+  const F = [['price', 'Purchase price ($)', 800000, 1000], ['down', 'Down payment (%)', 20, 1], ['rate', 'Mortgage rate (%)', 4.5, 0.01], ['amort', 'Amortization (years)', 25, 1], ['rent', 'Monthly rent ($)', 3000, 10], ['tax', 'Property tax ($/yr)', 5000, 100], ['condo', 'Condo fees ($/month)', 600, 10], ['ins', 'Insurance ($/yr)', 1200, 50], ['maint', 'Maintenance (% of price/yr)', 1, 0.1], ['vac', 'Vacancy allowance (%)', 3, 0.5], ['tc', 'Transaction costs (% of price)', 4, 0.5]];
+  const a = S('r_tor_ask2')?.stats;
+  return `<div class="pagehead"><div><h1>Rental Property Calculator</h1><p>Cash flow, net yield and break-even rent for an investment property, using Canadian semi-annual mortgage compounding. Hypothetical inputs, not advice.</p></div></div>
+  <div class="calc"><div class="panel"><form id="invF">${F.map(f => `<label for="i_${f[0]}">${esc(f[1])}<input id="i_${f[0]}" type="number" step="${f[3]}" value="${f[2]}"></label>`).join('')}</form>
+  <p class="note">Reference: latest Toronto 2-bedroom asking rent $${fmt(a?.latest, 0)} (${esc(ym(a?.latest_date))}, StatCan experimental).</p></div>
+  <div class="panel"><div class="outgrid" id="invOut"></div><p class="note">Net yield (cap rate) = (rent × (1 − vacancy) − operating costs) ÷ price. Cash flow subtracts the mortgage payment. Break-even rent makes monthly cash flow zero. Principal repayment is shown separately because it builds equity rather than being a cost.</p></div></div>`;
+};
+PAGES.invest.after = () => {
+  const run = () => {
+    const g = k => +$('#i_' + k).value || 0; const P = g('price'), L = P * (1 - g('down') / 100);
+    const pay = pmt(L, g('rate'), g('amort')); const r = Math.pow(1 + g('rate') / 200, 1 / 6) - 1; const int1 = L * r; const prin1 = pay - int1;
+    const eff = g('rent') * (1 - g('vac') / 100); const opex = g('tax') / 12 + g('condo') + g('ins') / 12 + P * g('maint') / 100 / 12;
+    const noi = eff - opex; const cf = noi - pay; const cap = noi * 12 / P * 100; const cash = P * g('down') / 100 + P * g('tc') / 100;
+    const be = (pay + opex) / (1 - g('vac') / 100);
+    const out = [['Monthly mortgage payment', '$' + fmt(pay, 0)], ['Operating costs / month', '$' + fmt(opex, 0)], ['Net operating income / month', '$' + fmt(noi, 0)], ['Monthly cash flow', '$' + fmt(cf, 0)], ['Annual cash flow', '$' + fmt(cf * 12, 0)], ['Net rental yield (cap rate)', fmt(cap, 2) + '%'], ['Cash-on-cash return', fmt(cf * 12 / cash * 100, 2) + '%'], ['Break-even rent', '$' + fmt(be, 0)], ['First-month principal repaid', '$' + fmt(prin1, 0)], ['Cash invested (down + costs)', '$' + fmt(cash, 0)]];
+    $('#invOut').innerHTML = out.map(([a, b], i) => `<div class="out"><span>${esc(a)}</span><b style="${(i === 3 || i === 4) && cf < 0 ? 'color:' + C.red : (i === 3 || i === 4) ? 'color:' + C.green : ''}">${esc(b)}</b></div>`).join('');
+  };
+  $('#invF').addEventListener('input', run); run();
 };
 
 // ---------------- router ----------------

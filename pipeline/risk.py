@@ -34,8 +34,8 @@ SUBINDICES = {
 }
 
 MIN_COVERAGE = 0.60
-MIN_HISTORY = {"M": 60, "Q": 20}  # observations before an expanding percentile is considered valid
-STALE_MONTHS = {"M": 4, "Q": 9}
+MIN_HISTORY = {"M": 60, "Q": 20, "A": 15}  # observations before an expanding percentile is considered valid
+STALE_MONTHS = {"M": 4, "Q": 9, "A": 15}
 
 
 def expanding_percentile(s, min_obs):
@@ -169,7 +169,67 @@ def derive(raw):
     if g("us_starts") is not None and g("us_pop") is not None:
         add("us_starts_pc", (g("us_starts") / g("us_pop") * 1000).dropna(), "Housing starts per 1,000 residents (SAAR), U.S.",
             "per 1,000", "M", "US", "", None)
+    # --- Regional (Phase 2) ---
+    from registry import REGIONS
+    for code, spec in REGIONS.items():
+        k, rname = code.lower(), spec[0]
+        nh = g(f"r_{k}_nhpi")
+        if nh is not None:
+            add(f"r_{k}_nhpi_yoy", yoy(nh, 12), f"New home prices y/y, {rname}", "% y/y", "M", "CA", "NHPI.", "safe")
+            add(f"r_{k}_nhpi_dd", (nh / nh.cummax() - 1) * 100, f"New home prices, % from peak, {rname}", "% from peak",
+                "M", "CA", "NHPI.", "safe")
+        ur = g(f"r_{k}_unrate")
+        if ur is not None:
+            add(f"r_{k}_ur_chg12", ur - ur.shift(12), f"Unemployment rate, 12-month change, {rname}", "pp", "M", "CA", "",
+                "risk")
+        for m, lab in (("start", "starts"), ("compl", "completions")):
+            s_ = g(f"r_{k}_{m}")
+            if s_ is not None:
+                r12 = s_.rolling(12).sum().where(s_.index.to_series().diff().dt.days.rolling(11).max() < 32)
+                add(f"r_{k}_{m}_12m", r12, f"Housing {lab}, rolling 12-month total, {rname}", "units", "M", "CA",
+                    "Sum of the latest 12 monthly (NSA) observations.", None)
+                add(f"r_{k}_{m}_12m_yoy", yoy(r12.dropna(), 12), f"Housing {lab}, 12-month total y/y, {rname}", "% y/y",
+                    "M", "CA", "", None)
+        un, ab = g(f"r_{k}_unabs"), g(f"r_{k}_absorb")
+        if un is not None and ab is not None:
+            mos = (un / ab.rolling(12).mean()).dropna()
+            add(f"r_{k}_mos_new", mos, f"Months of unsold new inventory, {'all CMAs' if code == 'CA' else rname}",
+                "months", "M", "CA", "Unabsorbed completed units divided by average monthly absorptions over the last 12 months.",
+                "risk")
+            add(f"r_{k}_unabs_yoy", yoy(un.rolling(3).mean().dropna(), 12),
+                f"Unabsorbed new inventory (3m avg) y/y, {'all CMAs' if code == 'CA' else rname}", "% y/y", "M", "CA", "", "risk")
+        for m, lab, per in (("rent2", "Average 2-bedroom rent", 1), ("ask2", "Asking 2-bedroom rent", 4)):
+            s_ = g(f"r_{k}_{m}")
+            if s_ is not None:
+                add(f"r_{k}_{m}_yoy", yoy(s_, per), f"{lab} y/y, {'all CMAs' if code == 'CA' and m == 'ask2' else rname}",
+                    "% y/y", "A" if per == 1 else "Q", "CA", "", "safe")
     return d
+
+
+def breadth(series):
+    """Share of the 10 sub-national regions showing each kind of weakness, monthly."""
+    from registry import REGIONS
+    codes = [c.lower() for c in REGIONS if c != "CA"]
+    tests = {
+        "nhpi_down": ("New home prices falling y/y", "r_{}_nhpi_yoy", lambda x: x < 0),
+        "unemp_up": ("Unemployment up >0.5 pp y/y", "r_{}_ur_chg12", lambda x: x > 0.5),
+        "starts_down": ("12-month starts down y/y", "r_{}_start_12m_yoy", lambda x: x < 0),
+        "unsold_up": ("Unsold new inventory up y/y (metros)", "r_{}_unabs_yoy", lambda x: x > 0),
+    }
+    out = {}
+    for key, (label, pat, fn) in tests.items():
+        cols = {c: series[pat.format(c)] for c in codes if pat.format(c) in series}
+        if not cols:
+            continue
+        df = pd.DataFrame(cols).dropna(how="all")
+        df = df[df.notna().sum(axis=1) >= max(3, int(0.7 * len(cols)))]
+        share = (df.apply(lambda col: col.map(lambda v: np.nan if pd.isna(v) else float(fn(v)))).mean(axis=1) * 100)
+        latest = df.iloc[-1]
+        out[key] = dict(label=label, regions=len(cols), dates=[d.strftime("%Y-%m") for d in share.index],
+                        values=[round(float(v), 1) for v in share.values],
+                        latest_date=share.index[-1].strftime("%Y-%m"),
+                        latest_flags={c: (None if pd.isna(latest[c]) else bool(fn(latest[c]))) for c in cols})
+    return out
 
 
 # indicator definitions: (series key, category, risk direction of the value, label)
@@ -184,7 +244,11 @@ INDICATORS = {
         ("ca_sahm", "employment", "risk", "Unemployment momentum gap"),
         ("ca_gdp_yoy", "employment", "safe", "Real GDP growth"),
         ("ca_real_yoy", "momentum", "safe", "Real house price growth"),
+        ("r_ca_nhpi_yoy", "momentum", "safe", "New home price growth (NHPI)"),
+        ("r_ca_mos_new", "supply_demand", "risk", "Months of unsold new inventory (CMAs)"),
+        ("r_ca_unabs_yoy", "supply_demand", "risk", "Unsold new inventory growth (CMAs)"),
         ("ca_ptr", "rental", "risk", "Price-to-rent"),
+        ("r_ca_vacancy", "rental", "risk", "Rental vacancy rate (CMAs)"),
     ],
     "US": [
         ("us_ptoi", "valuation", "risk", "Price-to-income"),
@@ -209,8 +273,8 @@ HOUSEHOLD = {
 
 MISSING_NOTES = {
     "CA": {
-        "supply_demand": "No free national resale sales/new listings/inventory feed yet (CREA MLS data is licensed). "
-                         "Planned for Phase 2 via CREA/CMHC; category excluded until then.",
+        "supply_demand": "Uses CMHC new-home inventory only. Resale sales, listings and SNLR (CREA) cannot be "
+                         "republished without CREA's written consent, so the resale side is not represented.",
     },
     "US": {},
 }
@@ -220,7 +284,7 @@ def _freq_of(s):
     if len(s) < 3:
         return "M"
     gap = (s.index[-1] - s.index[-3]).days / 2
-    return "Q" if gap > 60 else "M"
+    return "A" if gap > 200 else "Q" if gap > 60 else "M"
 
 
 def compute_index(country, series, weights=None):
@@ -245,6 +309,8 @@ def compute_index(country, series, weights=None):
         m = m[~m.index.duplicated(keep="last")]
         if f == "Q":
             m.index = m.index + pd.DateOffset(months=2)  # quarter is known no earlier than its last month
+        if f == "A":
+            m.index = m.index + pd.DateOffset(months=9)  # CMHC October survey; treat as known from October
         aligned = m.reindex(grid.union(m.index)).ffill(limit=STALE_MONTHS[f]).reindex(grid)
         ind_scores[key] = (cat, aligned)
         latest_val = float(s.iloc[-1])

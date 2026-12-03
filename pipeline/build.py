@@ -28,7 +28,7 @@ NOW = dt.datetime.now(dt.timezone.utc)
 STALE_KEYS = []
 
 # days after the END of the latest reference period before a series is flagged stale
-STALE_DAYS = {"D": 10, "W": 21, "M": 75, "Q": 270}
+STALE_DAYS = {"D": 10, "W": 21, "M": 75, "Q": 270, "A": 450}
 
 
 def clean(o):
@@ -94,7 +94,8 @@ def validate(entry, s):
         z = (ch.iloc[-1] - ch.mean()) / ch.std()
         if abs(z) > 4:
             issues.append(f"abnormal latest change (z={z:.1f}) - verify against source")
-    end = s.index[-1] + (pd.DateOffset(months=3) if entry["freq"] == "Q" else
+    end = s.index[-1] + (pd.DateOffset(months=12) if entry["freq"] == "A" else
+                         pd.DateOffset(months=3) if entry["freq"] == "Q" else
                          pd.DateOffset(months=1) if entry["freq"] == "M" else pd.DateOffset(days=0))
     age = (NOW.replace(tzinfo=None) - end.to_pydatetime()).days
     stale = age > STALE_DAYS[entry["freq"]]
@@ -225,6 +226,17 @@ def main(offline=False):
                 events.append(dict(date=d.strftime("%Y-%m-%d"), country="CA",
                                    label=f"BoC {'cut' if v < 0 else 'hike'} {abs(v)*100:.0f} bp to {s.loc[d]:.2f}%"))
 
+    # ---------- government interventions ----------
+    pol = json.load(open(os.path.join(DATA, "policies.json")))
+    policies = pol["policies"]
+    for pp in policies:
+        for fld, lab in (("announced", "announced"), ("effective", "in effect"), ("expires", "expires")):
+            if pp.get(fld):
+                events.append(dict(date=pp[fld], country="CA", kind="policy", id=pp["id"],
+                                   label=f"{pp['name'][:60]}: {lab}"))
+    study = event_study(policies, allser)
+    brd = risk.breadth(allser)
+
     # ---------- executive summary ----------
     global STALE_KEYS
     STALE_KEYS = [x["key"] for x in status if x.get("stale")]
@@ -243,11 +255,63 @@ def main(offline=False):
 
     out = dict(generated=NOW.strftime("%Y-%m-%dT%H:%MZ"), series=series_out, risk=idx, compare=comp,
                events=events, summary=summary, health=health, registry=registry_out,
+               policies=dict(note=pol["_note"], items=policies, study=study), breadth=brd,
                peaks=dict(US=comp["us_peak"], CA=comp["ca_peak"]))
     with open(os.path.join(SITE_DATA, "dashboard.json"), "w") as f:
         json.dump(clean(out), f, separators=(",", ":"), allow_nan=False)
     print(f"built: {ok}/{len(SERIES)} series ok, {len(derived)} derived, CA index={idx['CA']['composite']} "
           f"US index={idx['US']['composite']}")
+    return out
+
+
+STUDY_INDICATORS = [
+    ("r_ca_nhpi", "New home prices (NHPI), Canada", "yoy"),
+    ("r_on_nhpi", "New home prices (NHPI), Ontario", "yoy"),
+    ("r_tor_nhpi", "New home prices (NHPI), Toronto", "yoy"),
+    ("ca_starts", "Housing starts SAAR, Canada", "yoy"),
+    ("r_on_start_12m", "Starts, 12-month total, Ontario", "yoy"),
+    ("r_ca_absorb", "Absorptions of new homes (3m avg), all CMAs", "yoy3"),
+    ("r_tor_absorb", "Absorptions of new homes (3m avg), Toronto", "yoy3"),
+    ("r_ca_unabs", "Unsold new inventory, all CMAs", "yoy"),
+    ("r_tor_unabs", "Unsold new inventory, Toronto", "yoy"),
+    ("ca_rmcred_yoy", "Residential mortgage credit growth, y/y %", "level"),
+    ("ca_policy", "Control: BoC policy rate, %", "level"),
+    ("ca_mort5", "Control: 5-year posted mortgage rate, %", "level"),
+    ("ca_unrate", "Control: unemployment rate, %", "level"),
+    ("ca_pop_yoy", "Control: population growth y/y, %", "level"),
+]
+OFFSETS = [-12, -6, -3, 0, 1, 3, 6, 12]
+
+
+def event_study(policies, S):
+    """Indicator readings around each policy's effective date. Descriptive only: y/y growth is used for
+    not-seasonally-adjusted series so seasonal patterns don't masquerade as policy effects."""
+    out = []
+    for p in policies:
+        if not p.get("effective"):
+            continue
+        t0 = pd.Timestamp(p["effective"]).to_period("M").to_timestamp()
+        rows = []
+        for key, label, mode in STUDY_INDICATORS:
+            s = S.get(key)
+            if s is None:
+                continue
+            s = s.dropna()
+            if mode == "yoy3":
+                s = s.rolling(3).mean().dropna()
+            if mode in ("yoy", "yoy3"):
+                s = ((s / s.shift(12 if len(s) > 2 and (s.index[1] - s.index[0]).days < 40 else 4)) - 1) * 100
+                s = s.dropna()
+            vals = []
+            for o in OFFSETS:
+                d = t0 + pd.DateOffset(months=o)
+                if d > s.index[-1] + pd.DateOffset(days=1):
+                    vals.append(None)  # not yet observed
+                    continue
+                x = s.loc[:d + pd.offsets.MonthEnd(0)]
+                vals.append(None if x.empty or (d - x.index[-1]).days > 100 else round(float(x.iloc[-1]), 2))
+            rows.append(dict(key=key, label=label, unit="y/y %" if mode != "level" else "level", values=vals))
+        out.append(dict(id=p["id"], effective=p["effective"], offsets=OFFSETS, rows=rows))
     return out
 
 

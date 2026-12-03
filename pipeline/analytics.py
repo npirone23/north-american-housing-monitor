@@ -72,9 +72,9 @@ def drawdown(s):
 
 def trend(s, freq):
     """Direction over ~3 months (monthly) or 1 quarter, using the change in a short moving average."""
-    if len(s) < 7:
+    if len(s) < 4:
         return "n/a"
-    if freq == "Q":
+    if freq in ("Q", "A"):
         d = s.iloc[-1] - s.iloc[-2]
         ref = s.diff().abs().tail(20).median()
     else:

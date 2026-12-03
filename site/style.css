@@ -119,3 +119,6 @@ details summary{cursor:pointer;color:var(--accent2)}
 }
 @media(max-width:600px){table{font-size:12.5px}th,td{padding:6px 4px}.gauge .big{font-size:52px}.calc form label{grid-template-columns:1fr 110px}}
 @media(prefers-reduced-motion:reduce){.nav{transition:none}}
+.kv{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin:0 0 10px;font-size:13.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}

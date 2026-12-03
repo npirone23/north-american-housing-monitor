@@ -170,3 +170,73 @@ SERIES = [
 ]
 
 BY_KEY = {s["key"]: s for s in SERIES}
+
+
+# ======================= Phase 2: CMHC supply, rental and regional series (all via StatCan WDS) =======================
+# Region codes and their member ids in each StatCan table (verified against getCubeMetadata on 2026-12-03).
+REGIONS = {
+    #  code   name                lfs   nhpi  starts(table, geo)        unabs vac  rent  askrent
+    "CA":  ("Canada",              1,    1,    (34100143, 1),            1,    1,   None, 43),
+    "ON":  ("Ontario",             18,   17,   (34100143, 12),           None, None, None, None),
+    "QC":  ("Quebec",              11,   11,   (34100143, 7),            None, None, None, None),
+    "AB":  ("Alberta",             42,   34,   (34100143, 19),           None, None, None, None),
+    "BC":  ("British Columbia",    47,   37,   (34100143, 20),           None, None, None, None),
+    "TOR": ("Toronto CMA",         26,   20,   (34100143, 13),           24,   23,  125,  27),
+    "VAN": ("Vancouver CMA",       52,   39,   (34100143, 21),           26,   25,  184,  41),
+    "MTL": ("Montréal CMA",        17,   15,   (34100143, 8),            10,   9,   46,   7),
+    "CGY": ("Calgary CMA",         44,   35,   (34100154, 2),            2,    2,   146,  32),
+    "EDM": ("Edmonton CMA",        46,   36,   (34100154, 4),            4,    4,   148,  33),
+    "OTT": ("Ottawa-Gatineau CMA", 19,   18,   (34100154, 11),           13,   11,  105,  None),
+}
+# Notes: unabsorbed inventory / vacancy "CA" member is the all-CMA aggregate, not all of Canada.
+#        Ottawa NHPI uses the Ontario part; asking rents have no whole-Ottawa CMA aggregate.
+
+CMA_154 = {"CA": 1, "TOR": 23, "VAN": 25, "MTL": 29, "CGY": 2, "EDM": 4, "OTT": 11}
+
+for code, (rname, lfs, nhpi, (stp, stg), unabs, vac, rent, ask) in REGIONS.items():
+    k = code.lower()
+    SERIES.append(S(f"r_{k}_unrate", f"Unemployment rate (3-month avg, SA), {rname}", 14100459, f"{lfs}.5.1.1", "M", "%",
+                    "regional", "SA (3MMA)", higher="risk", notes="LFS three-month moving average."))
+    SERIES.append(S(f"r_{k}_nhpi", f"New Housing Price Index, {rname}", 18100205, f"{nhpi}.1", "M", "index Dec 2016=100",
+                    "regional", "NSA", notes="New homes only (builders' prices)."))
+    SERIES.append(S(f"r_{k}_start", f"Housing starts, {rname} (monthly, NSA)", stp, f"{stg}.1.1", "M", "units",
+                    "regional", "NSA", notes="Centres 10,000+ (table 34-10-0143) or selected CMAs (34-10-0154)."))
+    cma = CMA_154.get(code)
+    if cma:  # completions / under construction are only still published for CMAs (34-10-0143 ended Dec 2022)
+        lab = "all CMAs" if code == "CA" else rname
+        for mid, mname, short in ((3, "completions", "compl"), (2, "under construction", "under")):
+            SERIES.append(S(f"r_{k}_{short}", f"Housing {mname}, {lab} (monthly, NSA)", 34100154, f"{cma}.{mid}.1",
+                            "M", "units", "regional", "NSA", notes="Table 34-10-0154 (CMAs)."))
+    if unabs:
+        lab = "all CMAs" if code == "CA" else rname
+        SERIES.append(S(f"r_{k}_unabs", f"Unabsorbed newly completed inventory, {lab}", 34100149, f"{unabs}.2.1", "M",
+                        "units", "regional", "NSA", higher="risk",
+                        notes="Completed but unsold new homes (all dwelling types)."))
+        SERIES.append(S(f"r_{k}_absorb", f"Absorptions of newly completed dwellings, {lab}", 34100149, f"{unabs}.1.1",
+                        "M", "units", "regional", "NSA", higher="safe"))
+    if vac:
+        lab = "all CMAs" if code == "CA" else rname
+        SERIES.append(S(f"r_{k}_vacancy", f"Rental vacancy rate (apartments 6+ units), {lab}", 34100127, f"{vac}", "A",
+                        "%", "rental", "n/a", higher="risk", notes="CMHC Rental Market Survey, October each year."))
+    if rent:
+        SERIES.append(S(f"r_{k}_rent2", f"Average rent, 2-bedroom (row & apartment), {rname}", 34100133, f"{rent}.3.3",
+                        "A", "$ per month", "rental", "n/a", notes="CMHC Rental Market Survey (existing tenants), October."))
+    if ask:
+        lab = "all CMAs" if code == "CA" else rname
+        SERIES.append(S(f"r_{k}_ask2", f"Average asking rent, 2-bedroom apartment, {lab}", 46100092, f"{ask}.3.1", "Q",
+                        "$ per month", "rental", "n/a", notes="StatCan experimental estimates from listings, from 2019."))
+        if code != "CA":  # StatCan publishes no all-CMA paid-rent aggregate
+          SERIES.append(S(f"r_{k}_paid2", f"Average paid rent, 2-bedroom apartment, {lab}", 46100092, f"{ask}.3.2", "Q",
+                        "$ per month", "rental", "n/a", notes="StatCan experimental estimates, from 2019."))
+
+# National CMHC detail
+SERIES += [
+    S("ca_starts_single", "Housing starts, single-detached, Canada (centres 10k+, NSA)", 34100143, "1.1.2", "M", "units",
+      "supply", "NSA"),
+    S("ca_starts_multi", "Housing starts, multiples, Canada (centres 10k+, NSA)", 34100143, "1.1.6", "M", "units",
+      "supply", "NSA"),
+    S("ca_unocc_new", "Newly completed and unoccupied housing, all CMAs", 34100162, "2.1", "M", "units", "supply",
+      "NSA", higher="risk"),
+]
+
+BY_KEY = {s["key"]: s for s in SERIES}
