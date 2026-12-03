@@ -531,7 +531,7 @@ PAGES.checklist = () => {
       'Phase 2: CMHC supply (starts by type, completions, under construction, unsold completed inventory, absorptions, months of unsold new inventory)',
       'Phase 2: rental market (CMHC vacancy and average rents by metro, StatCan asking vs. paid rents, rent inflation, price-to-rent)',
       'Phase 2: regional markets for 4 provinces and 6 metros with percentile-shaded heatmap and regional breadth indicator',
-      `Phase 2: Government Intervention Tracker with ${(D.policies.items || []).length} officially verified measures (incl. Budget 2026 proposals),` expiry countdowns, policy markers on charts and before/after event windows with controls',
+      `Phase 2: Government Intervention Tracker with ${(D.policies.items || []).length} officially verified measures (incl. Budget 2026 proposals), expiry countdowns, policy markers on charts and before/after event windows with controls`,
       'Phase 2: TransUnion mortgage, credit-card and household arrears (Bank of Canada Financial Vulnerability Indicators)',
       'Phase 2: rental property cash-flow and yield calculator',
       'Daily Market Brief: rule-based commentary regenerated after each refresh, with a dated archive and new-release/revision log',

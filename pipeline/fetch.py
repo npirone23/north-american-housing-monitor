@@ -28,7 +28,15 @@ def _get(url, method="GET", tries=4, headers=UA, **kw):
 
 
 def fetch_valet(sid):
-    r = _get(f"https://www.bankofcanada.ca/valet/observations/{sid}/json")
+    url = f"https://www.bankofcanada.ca/valet/observations/{sid}/json"
+    try:
+        r = _get(url, tries=2)
+    except RuntimeError as e:
+        # The Bank's web firewall sometimes answers 403 to cloud runners sending an unfamiliar
+        # User-Agent; retry once with the library's default User-Agent before giving up.
+        if "HTTP 403" not in str(e):
+            raise
+        r = _get(url, tries=2, headers=None)
     j = r.json()
     det = j["seriesDetail"][sid]
     rows = []
