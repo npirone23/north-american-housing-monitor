@@ -722,7 +722,10 @@ PAGES.brief = () => `<div class="pagehead"><div><h1>Daily Market Brief</h1><p>An
   <div class="controls" style="margin:0"><label>Edition<select id="briefDate"></select></label><button id="briefCopy" type="button">Copy as text</button></div></div>
   <div id="briefBody"><p class="loading">Loading brief…</p></div>`;
 PAGES.brief.after = () => {
-  const load = d => fetch(`data/briefs/${d}.json`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(showBrief)
+  const load = d => Promise.all([
+      fetch(`data/briefs/${d}.json`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      fetch(`data/briefs/${d}.note.json`).then(r => r.ok ? r.json() : null).catch(() => null)])
+    .then(([b, n]) => showBrief(b, n))
     .catch(e => { $('#briefBody').innerHTML = `<div class="panel"><h2>Brief unavailable</h2><p class="note">${esc(e.message)}</p></div>`; });
   const go = ix => {
     BRIEF_INDEX = ix;
@@ -734,13 +737,17 @@ PAGES.brief.after = () => {
   fetch('data/briefs/index.json').then(r => r.ok ? r.json() : []).then(go).catch(() => go([]));
   $('#briefCopy').onclick = () => { const t = window.__briefText || ''; navigator.clipboard && navigator.clipboard.writeText(t).then(() => { $('#briefCopy').textContent = 'Copied'; setTimeout(() => { const b = $('#briefCopy'); if (b) b.textContent = 'Copy as text'; }, 1500); }); };
 };
-function showBrief(b) {
+function showBrief(b, note) {
   const ch = b.changes || {items: []};
   const unit = u => (u && u.length <= 3 ? u : '');
   const rows = ch.items.map(x => `<tr><td>${esc(x.name)}</td><td>${x.kind === 'new' ? '<span class="pill r-low">new</span>' : '<span class="pill r-elevated">revised</span>'}</td><td class="n">${esc(x.period)}</td><td class="n">${fmt(x.value, Math.abs(x.value) >= 1000 ? 0 : 2)}${esc(unit(x.units))}</td><td class="n">${x.prev_value == null ? '—' : fmt(x.prev_value, Math.abs(x.prev_value) >= 1000 ? 0 : 2) + esc(unit(x.units))}</td><td>${esc(x.source)}</td></tr>`).join('');
   $('#briefBody').innerHTML = `
   <article class="brief">
     <div class="panel lede"><div class="dateline">${esc(longDate(b.date))} · data as of ${esc((b.data_generated || '').replace('T', ' '))} UTC</div><p>${esc(b.lede)}</p></div>
+    ${note ? `<div class="panel analyst section"><div class="dateline">Analyst note · ${esc(note.author || 'Claude (scheduled review)')} · written ${esc((note.written_at || '').replace('T', ' ').slice(0, 16))} UTC</div>
+      <h2>${esc(note.headline)}</h2>${(note.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}
+      ${(note.watch || []).length ? `<h3>Watching next</h3><ul class="list">${note.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+      <p class="note">Written by an AI review of the data on this site and checked against it automatically. Descriptive only, not advice. The rule-based commentary below is generated independently from the same data.</p></div>` : ''}
     <div class="grid kpis section" style="margin-top:14px">${b.key_numbers.map(k => `<div class="card"><div class="t">${esc(k.label)}</div><div class="v">${esc(k.value)}</div><div class="chg"><span>${esc(k.change)}</span></div><div class="foot"><span>${esc(k.period)}</span><span>${k.percentile == null ? '' : 'pctile ' + fmt(k.percentile, 0)}</span></div></div>`).join('')}</div>
     <div class="briefcols section">
       <div class="commentary">${b.sections.map(s => { const t = TONE[s.tone] || TONE.neutral; return `<section class="bsec"><h2>${esc(s.title)} <span class="pill ${t[0]}">${t[1]}</span></h2>${s.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</section>`; }).join('')}</div>
@@ -752,6 +759,7 @@ function showBrief(b) {
     <div class="panel section scroll"><h3>New data ${esc(ch.basis)}</h3>${ch.items.length ? `<table><thead><tr><th>Series</th><th></th><th>Period</th><th>Value</th><th>Previous</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="na">No new observations or revisions.</p>'}</div>
   </article>`;
   window.__briefText = [`North American Housing Monitor: Daily Market Brief, ${longDate(b.date)}`, '', b.lede, '',
+    ...(note ? ['ANALYST NOTE', note.headline, ...(note.paragraphs || []), ...((note.watch || []).map(w => '- ' + w)), ''] : []),
     ...b.key_numbers.map(k => `- ${k.label}: ${k.value} (${k.period}${k.change ? ', ' + k.change : ''})`), '',
     ...b.sections.flatMap(s => [s.title.toUpperCase(), ...s.paragraphs, '']),
     ...(b.watch.length ? ['WATCH LIST', ...b.watch.map(w => '- ' + w), ''] : []), b.method,
