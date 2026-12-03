@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>North American Housing Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="navToggle" class="navtoggle" aria-label="Open navigation">☰</button>
+  <div class="brand">
+    <strong>North American Housing Monitor</strong>
+    <span>Housing Market Risk, Credit Cycles &amp; Macroeconomic Intelligence</span>
+  </div>
+  <div class="topmeta" id="topmeta">Loading official data…</div>
+</header>
+<div class="shell">
+  <nav id="nav" class="nav" aria-label="Sections"></nav>
+  <main id="main" class="main"><p class="loading" id="loading">Loading official data…</p></main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

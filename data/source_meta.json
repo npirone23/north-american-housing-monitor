@@ -1,0 +1,432 @@
+{
+ "ca_bis_nom": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "ca_bis_real": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "ca_cc_arrears": {
+  "last_new_data": "2026-12-03T14:33Z",
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "Rates of loans in arrears (%), by product type\u2014Credit cards",
+  "source_title": "Credit cards"
+ },
+ "ca_cons_real": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-30T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Household final consumption expenditure",
+  "vector": "v62305724"
+ },
+ "ca_cpi": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-16T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;All-items",
+  "vector": "v41690973"
+ },
+ "ca_cpi_median": {
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "The monthly value of the median Consumer Price Index (CPI). This series measures the central tendency of price changes across CPI components, excluding extreme movements.",
+  "source_title": "CPI-median",
+  "source_unit": "Percent"
+ },
+ "ca_cpi_rent": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-16T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Rent",
+  "vector": "v41691052"
+ },
+ "ca_cpi_shelter": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-16T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Shelter",
+  "vector": "v41691050"
+ },
+ "ca_cpi_trim": {
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "The monthly value of the trim component of the Consumer Price Index (CPI). This measure excludes CPI components whose rates of change in a given month are located in the tails of the distribution of price changes.",
+  "source_title": "CPI-trim",
+  "source_unit": "Percent"
+ },
+ "ca_debt_di": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-09-11T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Households;Credit market debt to disposable income",
+  "vector": "v62698064"
+ },
+ "ca_debt_gdp": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-09-11T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Households;Debt to gross domestic product (GDP)",
+  "vector": "v62698062"
+ },
+ "ca_dsr": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-09-11T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Seasonally adjusted at annual rates;Debt service ratio",
+  "vector": "v1001696813"
+ },
+ "ca_emp": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-06T08:30",
+  "scalar_factor": 1000.0,
+  "source_title": "Canada;Employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+  "vector": "v2062811"
+ },
+ "ca_equity_re": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-09-11T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Households;Owner's equity as a percentage of real estate",
+  "vector": "v62698074"
+ },
+ "ca_fin_stress": {
+  "last_new_data": "2026-12-03T14:33Z",
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "Share of indebted households behind on payments for at least 60 days in any credit category (%)",
+  "source_title": "Rates of financial stress"
+ },
+ "ca_ft_emp": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-06T08:30",
+  "scalar_factor": 1000.0,
+  "source_title": "Canada;Full-time employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+  "vector": "v2062812"
+ },
+ "ca_gdp_nom": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-30T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Current prices;Seasonally adjusted at annual rates;Gross domestic product at market prices",
+  "vector": "v62305783"
+ },
+ "ca_gdp_real": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-30T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Gross domestic product at market prices",
+  "vector": "v62305752"
+ },
+ "ca_gov10": {
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "The yield on the Government of Canada 10-year benchmark bond. This series represents the prevailing market interest rate for the 10-year Government of Canada bond and is used as a reference for financial market analysis and reporting.",
+  "source_title": "Benchmark bond yield, 10-year",
+  "source_unit": "Percent"
+ },
+ "ca_gov2": {
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "The yield on the Government of Canada 2-year benchmark bond. This series reflects the prevailing interest rate for the 2-year term and is used to monitor short-term government borrowing costs.",
+  "source_title": "Benchmark bond yield, 2-year",
+  "source_unit": "Percent"
+ },
+ "ca_gov5": {
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "The yield on the Government of Canada 5-year benchmark bond. This series reports the prevailing yield for the 5-year maturity point on the Canadian government bond yield curve.",
+  "source_title": "Benchmark bond yield, 5-year",
+  "source_unit": "Percent"
+ },
+ "ca_hdi": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-30T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Seasonally adjusted at annual rates;Equals: household disposable income",
+  "vector": "v62305980"
+ },
+ "ca_hh_credit_gdp": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "ca_hhcred_yoy": {
+  "last_success": "2026-12-03T14:30Z",
+  "source_description": "Household credit",
+  "source_title": "Household credit (Year-over-year growth rates)"
+ },
+ "ca_hhcredit_bal": {
+  "last_new_data": "2026-12-03T14:33Z",
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-19T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Seasonally adjusted data;Total credit liabilities of households",
+  "vector": "v1231415625"
+ },
+ "ca_mdsr": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-09-11T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Seasonally adjusted at annual rates;Mortgage debt service ratio",
+  "vector": "v1001696814"
+ },
+ "ca_mort5": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-18T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada",
+  "vector": "v733833"
+ },
+ "ca_mort5_boc": {
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "The interest rate for a 5-year conventional mortgage offered by chartered banks in Canada.",
+  "source_title": "Conventional mortgage, 5-year",
+  "source_unit": "Percent"
+ },
+ "ca_mort_arrears": {
+  "last_new_data": "2026-12-03T14:33Z",
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "Rates of loans in arrears (%), by product type\u2014Mortgages",
+  "source_title": "Mortgages"
+ },
+ "ca_nhpi": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-18T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Total (house and land)",
+  "vector": "v111955442"
+ },
+ "ca_part": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-06T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Participation rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+  "vector": "v2062816"
+ },
+ "ca_permits_units": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-12T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Total residential;Types of work, total;Number of dwelling-units created;Seasonally adjusted, current",
+  "vector": "v1675217265"
+ },
+ "ca_policy": {
+  "last_success": "2026-12-03T14:33Z",
+  "source_description": "Also called the policy interest rate, the average rate that the Bank of Canada wants to see in the market for overnight money market financing. (V39079)",
+  "source_title": "Target for the overnight rate (business daily)",
+  "source_unit": "Percent"
+ },
+ "ca_pop": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-09-23T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada",
+  "vector": "v1"
+ },
+ "ca_resinv_nom": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-30T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Current prices;Seasonally adjusted at annual rates;Residential structures",
+  "vector": "v62305765"
+ },
+ "ca_resinv_real": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-30T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Residential structures",
+  "vector": "v62305734"
+ },
+ "ca_resmort_bal": {
+  "last_new_data": "2026-12-03T14:33Z",
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-19T08:30",
+  "scalar_factor": 1000000.0,
+  "source_title": "Canada;Seasonally adjusted data;Residential mortgages",
+  "vector": "v1231415621"
+ },
+ "ca_rmcred_yoy": {
+  "last_success": "2026-12-03T14:30Z",
+  "source_description": "Household credit - Household credit (Year-over-year growth rates)",
+  "source_title": "Residential Mortgage credit (Year-over-year growth rates)"
+ },
+ "ca_starts": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-18T08:30",
+  "scalar_factor": 1000.0,
+  "source_title": "Canada",
+  "vector": "v52300157"
+ },
+ "ca_unrate": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-06T08:30",
+  "scalar_factor": 1,
+  "source_title": "Canada;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+  "vector": "v2062815"
+ },
+ "on_unrate": {
+  "last_success": "2026-12-03T14:33Z",
+  "release_time": "2026-11-06T08:30",
+  "scalar_factor": 1,
+  "source_title": "Ontario;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+  "vector": "v2063949"
+ },
+ "us_10y2y": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_bis_nom": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_bis_real": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_claims": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_completions": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_cons_emp": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_cpi": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_cpi_rent": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_cs20": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_cs_nat": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_delinq": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_dpi_pc": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_dpi_real": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_dsr": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_exist_sales": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_fhfa": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_fsi": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_gdp_pc": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_gdp_real": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_gov10": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_gov2": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_hh_credit_gdp": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_homeown": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_mdsr": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_median_price": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_mort15": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_mort30": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_new_inv": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_new_mos": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_new_sales": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_payems": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_permits": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_policy": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_pop": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_re_loans": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_rec": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_rent_vac": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_resinv": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_saving": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_starts": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ },
+ "us_unrate": {
+  "last_new_data": "2026-12-03T14:30Z",
+  "last_success": "2026-12-03T14:33Z"
+ }
+}
