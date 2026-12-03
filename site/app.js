@@ -9,6 +9,7 @@ let D = null;
 
 const NAV = [
   ['Research terminal', [
+    ['brief','Daily Market Brief'],
     ['overview','Executive Overview'],
     ['canada','Canadian Housing Market'],
     ['us','U.S. Housing Market'],
@@ -186,6 +187,7 @@ PAGES.overview = () => {
   const missing = ['National MLS benchmark and average home prices, home sales, sales-to-new-listings ratio and months of resale inventory (CREA: republication needs CREA\'s written consent)', 'CBA 90+ day mortgage arrears (TransUnion-based arrears shown instead)', 'New-home and pre-construction sales (BILD / Altus / Urbanation, licensed)'];
   return `
   <div class="pagehead"><div><h1>Executive Overview</h1><p>${esc(sm.headline)}</p></div></div>
+  <a class="briefbar" id="ovBrief" href="#brief" hidden></a>
   <div class="hero">
     ${gauge(ca, 'Canadian Housing Bubble Risk Index')}
     <div class="panel"><h3>What drives the Canadian score</h3><div class="sub">Category scores are historical percentiles in the risk direction (0 = least risky reading on record, 100 = most).</div>${catBars(ca)}</div>
@@ -216,6 +218,10 @@ PAGES.overview = () => {
   <div class="section">${chartCard('ov_hist', 'Canadian risk index history vs. U.S. (expanding-window percentiles; revised data, not real-time vintages)', [], {})}</div>`;
 };
 PAGES.overview.after = () => {
+  fetch('data/briefs/index.json').then(r => r.ok ? r.json() : []).then(ix => {
+    const el = $('#ovBrief'); if (!el || !ix.length) return;
+    el.innerHTML = `<span class="lbl">Daily brief · ${esc(longDate(ix[0].date))}</span><span>${esc(ix[0].lede)}</span><span class="go">Read →</span>`; el.hidden = false;
+  }).catch(() => {});
   const tr = ['CA', 'US'].map(c => ({x: D.risk[c].history.dates, y: D.risk[c].history.composite, name: c === 'CA' ? 'Canada' : 'United States', type: 'scatter', mode: 'lines', line: {color: c === 'CA' ? C.ca : C.us, width: 2}}));
   const shapes = [20, 40, 60, 80].map(y => ({type: 'line', xref: 'paper', x0: 0, x1: 1, y0: y, y1: y, line: {color: '#2a3a58', width: 1, dash: 'dot'}})).concat(recessionShapes());
   Plotly.newPlot('ov_hist', tr, baseLayout({shapes, yaxis: {range: [0, 100], gridcolor: C.grid}}), CFG);
@@ -525,9 +531,10 @@ PAGES.checklist = () => {
       'Phase 2: CMHC supply (starts by type, completions, under construction, unsold completed inventory, absorptions, months of unsold new inventory)',
       'Phase 2: rental market (CMHC vacancy and average rents by metro, StatCan asking vs. paid rents, rent inflation, price-to-rent)',
       'Phase 2: regional markets for 4 provinces and 6 metros with percentile-shaded heatmap and regional breadth indicator',
-      'Phase 2: Government Intervention Tracker with 11 officially verified measures, expiry countdowns, policy markers on charts and before/after event windows with controls',
+      `Phase 2: Government Intervention Tracker with ${(D.policies.items || []).length} officially verified measures (incl. Budget 2026 proposals),` expiry countdowns, policy markers on charts and before/after event windows with controls',
       'Phase 2: TransUnion mortgage, credit-card and household arrears (Bank of Canada Financial Vulnerability Indicators)',
       'Phase 2: rental property cash-flow and yield calculator',
+      'Daily Market Brief: rule-based commentary regenerated after each refresh, with a dated archive and new-release/revision log',
       'Risk index supply/demand category now populated from CMHC new-home inventory; rental category adds vacancy',
     ])}</div>
     <div class="panel"><h2>Outstanding</h2>${L('todo', [
@@ -705,6 +712,51 @@ PAGES.invest.after = () => {
   };
   $('#invF').addEventListener('input', run); run();
 };
+
+
+// ---------------- daily market brief ----------------
+const longDate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
+const TONE = {risk: ['r-elevated', 'Risk building'], calm: ['r-low', 'Easing'], mixed: ['r-moderate', 'Mixed'], neutral: ['r-neutral', 'For information']};
+let BRIEF_INDEX = null;
+PAGES.brief = () => `<div class="pagehead"><div><h1>Daily Market Brief</h1><p>An automated summary of where Canadian housing stands, written from the official data on this site each morning after the 6 AM (Toronto) refresh.</p></div>
+  <div class="controls" style="margin:0"><label>Edition<select id="briefDate"></select></label><button id="briefCopy" type="button">Copy as text</button></div></div>
+  <div id="briefBody"><p class="loading">Loading brief…</p></div>`;
+PAGES.brief.after = () => {
+  const load = d => fetch(`data/briefs/${d}.json`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(showBrief)
+    .catch(e => { $('#briefBody').innerHTML = `<div class="panel"><h2>Brief unavailable</h2><p class="note">${esc(e.message)}</p></div>`; });
+  const go = ix => {
+    BRIEF_INDEX = ix;
+    if (!ix.length) { $('#briefBody').innerHTML = '<div class="panel"><p class="na">No brief has been generated yet.</p></div>'; return; }
+    $('#briefDate').innerHTML = ix.map(e => `<option value="${esc(e.date)}">${esc(e.date)}${e.ca != null ? ' · index ' + fmt(e.ca, 1) : ''}</option>`).join('');
+    $('#briefDate').onchange = e => load(e.target.value);
+    load(ix[0].date);
+  };
+  fetch('data/briefs/index.json').then(r => r.ok ? r.json() : []).then(go).catch(() => go([]));
+  $('#briefCopy').onclick = () => { const t = window.__briefText || ''; navigator.clipboard && navigator.clipboard.writeText(t).then(() => { $('#briefCopy').textContent = 'Copied'; setTimeout(() => { const b = $('#briefCopy'); if (b) b.textContent = 'Copy as text'; }, 1500); }); };
+};
+function showBrief(b) {
+  const ch = b.changes || {items: []};
+  const unit = u => (u && u.length <= 3 ? u : '');
+  const rows = ch.items.map(x => `<tr><td>${esc(x.name)}</td><td>${x.kind === 'new' ? '<span class="pill r-low">new</span>' : '<span class="pill r-elevated">revised</span>'}</td><td class="n">${esc(x.period)}</td><td class="n">${fmt(x.value, Math.abs(x.value) >= 1000 ? 0 : 2)}${esc(unit(x.units))}</td><td class="n">${x.prev_value == null ? '—' : fmt(x.prev_value, Math.abs(x.prev_value) >= 1000 ? 0 : 2) + esc(unit(x.units))}</td><td>${esc(x.source)}</td></tr>`).join('');
+  $('#briefBody').innerHTML = `
+  <article class="brief">
+    <div class="panel lede"><div class="dateline">${esc(longDate(b.date))} · data as of ${esc((b.data_generated || '').replace('T', ' '))} UTC</div><p>${esc(b.lede)}</p></div>
+    <div class="grid kpis section" style="margin-top:14px">${b.key_numbers.map(k => `<div class="card"><div class="t">${esc(k.label)}</div><div class="v">${esc(k.value)}</div><div class="chg"><span>${esc(k.change)}</span></div><div class="foot"><span>${esc(k.period)}</span><span>${k.percentile == null ? '' : 'pctile ' + fmt(k.percentile, 0)}</span></div></div>`).join('')}</div>
+    <div class="briefcols section">
+      <div class="commentary">${b.sections.map(s => { const t = TONE[s.tone] || TONE.neutral; return `<section class="bsec"><h2>${esc(s.title)} <span class="pill ${t[0]}">${t[1]}</span></h2>${s.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</section>`; }).join('')}</div>
+      <aside class="side">
+        <div class="panel"><h3>On the watch list</h3>${b.watch.length ? `<ul class="list">${b.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : '<p class="na">Nothing near a threshold.</p>'}</div>
+        <div class="panel" style="margin-top:14px"><h3>How this is written</h3><p class="note">${esc(b.method)}</p><p class="note">Charts and sources for every number: <a href="#canada">Canada</a> · <a href="#supply">Supply</a> · <a href="#rental">Rental</a> · <a href="#regional">Regional</a> · <a href="#policy">Policy</a> · <a href="#sources">Sources</a>.</p></div>
+      </aside>
+    </div>
+    <div class="panel section scroll"><h3>New data ${esc(ch.basis)}</h3>${ch.items.length ? `<table><thead><tr><th>Series</th><th></th><th>Period</th><th>Value</th><th>Previous</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="na">No new observations or revisions.</p>'}</div>
+  </article>`;
+  window.__briefText = [`North American Housing Monitor: Daily Market Brief, ${longDate(b.date)}`, '', b.lede, '',
+    ...b.key_numbers.map(k => `- ${k.label}: ${k.value} (${k.period}${k.change ? ', ' + k.change : ''})`), '',
+    ...b.sections.flatMap(s => [s.title.toUpperCase(), ...s.paragraphs, '']),
+    ...(b.watch.length ? ['WATCH LIST', ...b.watch.map(w => '- ' + w), ''] : []), b.method,
+    'https://npirone23.github.io/north-american-housing-monitor/#brief'].join('\n');
+}
 
 // ---------------- router ----------------
 function buildNav() {

@@ -19,6 +19,7 @@ from compare import build_table, find_peak  # noqa: E402
 from fetch import fetch  # noqa: E402
 from registry import SERIES  # noqa: E402
 import risk  # noqa: E402
+import brief  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -259,6 +260,12 @@ def main(offline=False):
                peaks=dict(US=comp["us_peak"], CA=comp["ca_peak"]))
     with open(os.path.join(SITE_DATA, "dashboard.json"), "w") as f:
         json.dump(clean(out), f, separators=(",", ":"), allow_nan=False)
+    try:  # the daily brief must never block the data refresh; a failure shows as an old brief date on the site
+        with open(os.path.join(SITE_DATA, "dashboard.json")) as f:
+            b = brief.write(json.load(f), SITE_DATA)
+        print("brief:", b["lede"])
+    except Exception:
+        traceback.print_exc()
     print(f"built: {ok}/{len(SERIES)} series ok, {len(derived)} derived, CA index={idx['CA']['composite']} "
           f"US index={idx['US']['composite']}")
     return out
