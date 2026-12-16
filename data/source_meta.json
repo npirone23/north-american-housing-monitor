@@ -1,20 +1,20 @@
 {
  "ca_bis_nom": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "ca_bis_real": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "ca_cc_arrears": {
   "last_new_data": "2026-12-03T14:33Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "Rates of loans in arrears (%), by product type\u2014Credit cards",
   "source_title": "Credit cards"
  },
  "ca_cons_real": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-30T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Household final consumption expenditure",
@@ -22,7 +22,7 @@
  },
  "ca_cpi": {
   "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-14T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;All-items",
@@ -30,14 +30,14 @@
  },
  "ca_cpi_median": {
   "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "The monthly value of the median Consumer Price Index (CPI). This series measures the central tendency of price changes across CPI components, excluding extreme movements.",
   "source_title": "CPI-median",
   "source_unit": "Percent"
  },
  "ca_cpi_rent": {
   "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-14T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Rent",
@@ -45,7 +45,7 @@
  },
  "ca_cpi_shelter": {
   "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-14T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Shelter",
@@ -53,14 +53,14 @@
  },
  "ca_cpi_trim": {
   "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "The monthly value of the trim component of the Consumer Price Index (CPI). This measure excludes CPI components whose rates of change in a given month are located in the tails of the distribution of price changes.",
   "source_title": "CPI-trim",
   "source_unit": "Percent"
  },
  "ca_debt_di": {
   "last_new_data": "2026-12-12T03:56Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-11T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Households;Credit market debt to disposable income",
@@ -68,7 +68,7 @@
  },
  "ca_debt_gdp": {
   "last_new_data": "2026-12-12T03:56Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-11T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Households;Debt to gross domestic product (GDP)",
@@ -76,7 +76,7 @@
  },
  "ca_dsr": {
   "last_new_data": "2026-12-12T03:56Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-11T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Seasonally adjusted at annual rates;Debt service ratio",
@@ -84,7 +84,7 @@
  },
  "ca_emp": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1000.0,
   "source_title": "Canada;Employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
@@ -92,7 +92,7 @@
  },
  "ca_equity_re": {
   "last_new_data": "2026-12-12T03:56Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-11T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Households;Owner's equity as a percentage of real estate",
@@ -100,55 +100,55 @@
  },
  "ca_fin_stress": {
   "last_new_data": "2026-12-03T14:33Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "Share of indebted households behind on payments for at least 60 days in any credit category (%)",
   "source_title": "Rates of financial stress"
  },
  "ca_ft_emp": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1000.0,
   "source_title": "Canada;Full-time employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
   "vector": "v2062812"
  },
  "ca_gdp_nom": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-30T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Current prices;Seasonally adjusted at annual rates;Gross domestic product at market prices",
   "vector": "v62305783"
  },
  "ca_gdp_real": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-30T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Gross domestic product at market prices",
   "vector": "v62305752"
  },
  "ca_gov10": {
-  "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_new_data": "2026-12-16T04:55Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "The yield on the Government of Canada 10-year benchmark bond. This series represents the prevailing market interest rate for the 10-year Government of Canada bond and is used as a reference for financial market analysis and reporting.",
   "source_title": "Benchmark bond yield, 10-year",
   "source_unit": "Percent"
  },
  "ca_gov2": {
-  "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_new_data": "2026-12-16T04:55Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "The yield on the Government of Canada 2-year benchmark bond. This series reflects the prevailing interest rate for the 2-year term and is used to monitor short-term government borrowing costs.",
   "source_title": "Benchmark bond yield, 2-year",
   "source_unit": "Percent"
  },
  "ca_gov5": {
-  "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_new_data": "2026-12-16T04:55Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "The yield on the Government of Canada 5-year benchmark bond. This series reports the prevailing yield for the 5-year maturity point on the Canadian government bond yield curve.",
   "source_title": "Benchmark bond yield, 5-year",
   "source_unit": "Percent"
  },
  "ca_hdi": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-30T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Seasonally adjusted at annual rates;Equals: household disposable income",
@@ -156,7 +156,7 @@
  },
  "ca_hh_credit_gdp": {
   "last_new_data": "2026-12-08T00:18Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "ca_hhcred_yoy": {
   "last_success": "2026-12-03T14:30Z",
@@ -165,7 +165,7 @@
  },
  "ca_hhcredit_bal": {
   "last_new_data": "2026-12-03T14:33Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-19T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Seasonally adjusted data;Total credit liabilities of households",
@@ -173,14 +173,14 @@
  },
  "ca_mdsr": {
   "last_new_data": "2026-12-12T03:56Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-11T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Seasonally adjusted at annual rates;Mortgage debt service ratio",
   "vector": "v1001696814"
  },
  "ca_mort5": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Canada",
@@ -188,19 +188,19 @@
  },
  "ca_mort5_boc": {
   "last_new_data": "2026-12-10T01:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "The interest rate for a 5-year conventional mortgage offered by chartered banks in Canada.",
   "source_title": "Conventional mortgage, 5-year",
   "source_unit": "Percent"
  },
  "ca_mort_arrears": {
   "last_new_data": "2026-12-03T14:33Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "Rates of loans in arrears (%), by product type\u2014Mortgages",
   "source_title": "Mortgages"
  },
  "ca_nhpi": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Total (house and land)",
@@ -208,7 +208,7 @@
  },
  "ca_part": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Participation rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
@@ -216,35 +216,35 @@
  },
  "ca_permits_units": {
   "last_new_data": "2026-12-12T03:56Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-11T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Total residential;Types of work, total;Number of dwelling-units created;Seasonally adjusted, current",
   "vector": "v1675217265"
  },
  "ca_policy": {
-  "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_new_data": "2026-12-16T04:55Z",
+  "last_success": "2026-12-16T04:55Z",
   "source_description": "Also called the policy interest rate, the average rate that the Bank of Canada wants to see in the market for overnight money market financing. (V39079)",
   "source_title": "Target for the overnight rate (business daily)",
   "source_unit": "Percent"
  },
  "ca_pop": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-23T08:30",
   "scalar_factor": 1,
   "source_title": "Canada",
   "vector": "v1"
  },
  "ca_resinv_nom": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-30T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Current prices;Seasonally adjusted at annual rates;Residential structures",
   "vector": "v62305765"
  },
  "ca_resinv_real": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-30T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Chained (2017) dollars;Seasonally adjusted at annual rates;Residential structures",
@@ -252,7 +252,7 @@
  },
  "ca_resmort_bal": {
   "last_new_data": "2026-12-03T14:33Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-19T08:30",
   "scalar_factor": 1000000.0,
   "source_title": "Canada;Seasonally adjusted data;Residential mortgages",
@@ -264,7 +264,7 @@
   "source_title": "Residential Mortgage credit (Year-over-year growth rates)"
  },
  "ca_starts": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1000.0,
   "source_title": "Canada",
@@ -272,7 +272,7 @@
  },
  "ca_starts_multi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Housing starts;Multiples",
@@ -280,7 +280,7 @@
  },
  "ca_starts_single": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Housing starts;Single-detached units",
@@ -296,7 +296,7 @@
  },
  "ca_unocc_new": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Census metropolitan areas;Total units",
@@ -304,7 +304,7 @@
  },
  "ca_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
@@ -312,7 +312,7 @@
  },
  "on_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Ontario;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
@@ -328,7 +328,7 @@
  },
  "r_ab_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Alberta;Total (house and land)",
@@ -336,7 +336,7 @@
  },
  "r_ab_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Alberta;Housing starts;Total units",
@@ -352,7 +352,7 @@
  },
  "r_ab_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Alberta;Unemployment rate;Estimate;Seasonally adjusted",
@@ -368,7 +368,7 @@
  },
  "r_bc_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "British Columbia;Total (house and land)",
@@ -376,7 +376,7 @@
  },
  "r_bc_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "British Columbia;Housing starts;Total units",
@@ -392,14 +392,14 @@
  },
  "r_bc_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "British Columbia;Unemployment rate;Estimate;Seasonally adjusted",
   "vector": "v1643280510"
  },
  "r_ca_absorb": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Census metropolitan areas;Absorptions;Total units",
@@ -407,7 +407,7 @@
  },
  "r_ca_ask2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "All census metropolitan areas;Apartment - 2 bedrooms;Average asking rent",
@@ -415,28 +415,28 @@
  },
  "r_ca_compl": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Census metropolitan areas;Housing completions;Total units",
   "vector": "v42127260"
  },
  "r_ca_nhpi": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Total (house and land)",
   "vector": "v111955442"
  },
  "r_ca_start": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Housing starts;Total units",
   "vector": "v729949"
  },
  "r_ca_unabs": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Census metropolitan areas;Unabsorbed inventory;Total units",
@@ -444,7 +444,7 @@
  },
  "r_ca_under": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Census metropolitan areas;Housing under construction;Total units",
@@ -452,14 +452,14 @@
  },
  "r_ca_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Canada;Unemployment rate;Estimate;Seasonally adjusted",
   "vector": "v1643277934"
  },
  "r_ca_vacancy": {
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Census metropolitan areas",
@@ -467,7 +467,7 @@
  },
  "r_cgy_absorb": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Absorptions;Total units",
@@ -475,7 +475,7 @@
  },
  "r_cgy_ask2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average asking rent",
@@ -483,7 +483,7 @@
  },
  "r_cgy_compl": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Housing completions;Total units",
@@ -491,7 +491,7 @@
  },
  "r_cgy_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Total (house and land)",
@@ -499,7 +499,7 @@
  },
  "r_cgy_paid2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average paid rent",
@@ -507,7 +507,7 @@
  },
  "r_cgy_rent2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Row and apartment structures of three units and over;Two bedroom units",
@@ -515,7 +515,7 @@
  },
  "r_cgy_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Housing starts;Total units",
@@ -523,7 +523,7 @@
  },
  "r_cgy_unabs": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Unabsorbed inventory;Total units",
@@ -531,7 +531,7 @@
  },
  "r_cgy_under": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Housing under construction;Total units",
@@ -539,7 +539,7 @@
  },
  "r_cgy_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta;Unemployment rate;Estimate;Seasonally adjusted",
@@ -547,7 +547,7 @@
  },
  "r_cgy_vacancy": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Calgary, Alberta",
@@ -555,7 +555,7 @@
  },
  "r_edm_absorb": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Absorptions;Total units",
@@ -563,7 +563,7 @@
  },
  "r_edm_ask2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average asking rent",
@@ -571,7 +571,7 @@
  },
  "r_edm_compl": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Housing completions;Total units",
@@ -579,7 +579,7 @@
  },
  "r_edm_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Total (house and land)",
@@ -587,7 +587,7 @@
  },
  "r_edm_paid2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average paid rent",
@@ -595,7 +595,7 @@
  },
  "r_edm_rent2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Row and apartment structures of three units and over;Two bedroom units",
@@ -603,7 +603,7 @@
  },
  "r_edm_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Housing starts;Total units",
@@ -611,7 +611,7 @@
  },
  "r_edm_unabs": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Unabsorbed inventory;Total units",
@@ -619,7 +619,7 @@
  },
  "r_edm_under": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Housing under construction;Total units",
@@ -627,7 +627,7 @@
  },
  "r_edm_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta;Unemployment rate;Estimate;Seasonally adjusted",
@@ -635,7 +635,7 @@
  },
  "r_edm_vacancy": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Edmonton, Alberta",
@@ -643,7 +643,7 @@
  },
  "r_mtl_absorb": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Absorptions;Total units",
@@ -651,7 +651,7 @@
  },
  "r_mtl_ask2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average asking rent",
@@ -659,7 +659,7 @@
  },
  "r_mtl_compl": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Housing completions;Total units",
@@ -667,7 +667,7 @@
  },
  "r_mtl_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Total (house and land)",
@@ -675,7 +675,7 @@
  },
  "r_mtl_paid2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average paid rent",
@@ -683,7 +683,7 @@
  },
  "r_mtl_rent2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Row and apartment structures of three units and over;Two bedroom units",
@@ -691,7 +691,7 @@
  },
  "r_mtl_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Housing starts;Total units",
@@ -699,7 +699,7 @@
  },
  "r_mtl_unabs": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Unabsorbed inventory;Total units",
@@ -707,7 +707,7 @@
  },
  "r_mtl_under": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Housing under construction;Total units",
@@ -715,7 +715,7 @@
  },
  "r_mtl_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec;Unemployment rate;Estimate;Seasonally adjusted",
@@ -723,7 +723,7 @@
  },
  "r_mtl_vacancy": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Montr\u00e9al, Quebec",
@@ -739,7 +739,7 @@
  },
  "r_on_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ontario;Total (house and land)",
@@ -747,7 +747,7 @@
  },
  "r_on_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ontario;Housing starts;Total units",
@@ -763,7 +763,7 @@
  },
  "r_on_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Ontario;Unemployment rate;Estimate;Seasonally adjusted",
@@ -771,7 +771,7 @@
  },
  "r_ott_absorb": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec;Absorptions;Total units",
@@ -779,7 +779,7 @@
  },
  "r_ott_compl": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec;Housing completions;Total units",
@@ -787,7 +787,7 @@
  },
  "r_ott_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario part, Ontario/Quebec;Total (house and land)",
@@ -795,7 +795,7 @@
  },
  "r_ott_rent2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec;Row and apartment structures of three units and over;Two bedroom units",
@@ -803,7 +803,7 @@
  },
  "r_ott_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec;Housing starts;Total units",
@@ -811,7 +811,7 @@
  },
  "r_ott_unabs": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec;Unabsorbed inventory;Total units",
@@ -819,7 +819,7 @@
  },
  "r_ott_under": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec;Housing under construction;Total units",
@@ -827,7 +827,7 @@
  },
  "r_ott_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec;Unemployment rate;Estimate;Seasonally adjusted",
@@ -835,7 +835,7 @@
  },
  "r_ott_vacancy": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Ottawa-Gatineau, Ontario/Quebec",
@@ -851,7 +851,7 @@
  },
  "r_qc_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Quebec;Total (house and land)",
@@ -859,7 +859,7 @@
  },
  "r_qc_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Quebec;Housing starts;Total units",
@@ -875,7 +875,7 @@
  },
  "r_qc_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Quebec;Unemployment rate;Estimate;Seasonally adjusted",
@@ -883,7 +883,7 @@
  },
  "r_tor_absorb": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Absorptions;Total units",
@@ -891,7 +891,7 @@
  },
  "r_tor_ask2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average asking rent",
@@ -899,7 +899,7 @@
  },
  "r_tor_compl": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Housing completions;Total units",
@@ -907,7 +907,7 @@
  },
  "r_tor_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Total (house and land)",
@@ -915,7 +915,7 @@
  },
  "r_tor_paid2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average paid rent",
@@ -923,7 +923,7 @@
  },
  "r_tor_rent2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Row and apartment structures of three units and over;Two bedroom units",
@@ -931,7 +931,7 @@
  },
  "r_tor_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Housing starts;Total units",
@@ -939,7 +939,7 @@
  },
  "r_tor_unabs": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Unabsorbed inventory;Total units",
@@ -947,7 +947,7 @@
  },
  "r_tor_under": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Housing under construction;Total units",
@@ -955,7 +955,7 @@
  },
  "r_tor_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario;Unemployment rate;Estimate;Seasonally adjusted",
@@ -963,7 +963,7 @@
  },
  "r_tor_vacancy": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Toronto, Ontario",
@@ -971,7 +971,7 @@
  },
  "r_van_absorb": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Absorptions;Total units",
@@ -979,7 +979,7 @@
  },
  "r_van_ask2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average asking rent",
@@ -987,7 +987,7 @@
  },
  "r_van_compl": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Housing completions;Total units",
@@ -995,7 +995,7 @@
  },
  "r_van_nhpi": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Total (house and land)",
@@ -1003,7 +1003,7 @@
  },
  "r_van_paid2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-09-09T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, Census metropolitan area (CMA);Apartment - 2 bedrooms;Average paid rent",
@@ -1011,7 +1011,7 @@
  },
  "r_van_rent2": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Row and apartment structures of three units and over;Two bedroom units",
@@ -1019,7 +1019,7 @@
  },
  "r_van_start": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Housing starts;Total units",
@@ -1027,7 +1027,7 @@
  },
  "r_van_unabs": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Unabsorbed inventory;Total units",
@@ -1035,7 +1035,7 @@
  },
  "r_van_under": {
   "last_new_data": "2026-12-03T14:55Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-11-18T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Housing under construction;Total units",
@@ -1043,7 +1043,7 @@
  },
  "r_van_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2026-12-04T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia;Unemployment rate;Estimate;Seasonally adjusted",
@@ -1051,174 +1051,174 @@
  },
  "r_van_vacancy": {
   "last_new_data": "2026-12-03T14:49Z",
-  "last_success": "2026-12-15T11:51Z",
+  "last_success": "2026-12-16T04:55Z",
   "release_time": "2025-12-17T08:30",
   "scalar_factor": 1,
   "source_title": "Vancouver, British Columbia",
   "vector": "v733351"
  },
  "us_10y2y": {
-  "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_new_data": "2026-12-16T04:55Z",
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_bis_nom": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_bis_real": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_claims": {
   "last_new_data": "2026-12-11T04:07Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_completions": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_cons_emp": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_cpi": {
   "last_new_data": "2026-12-11T04:07Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_cpi_rent": {
   "last_new_data": "2026-12-11T04:07Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_cs20": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_cs_nat": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_delinq": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_dpi_pc": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_dpi_real": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_dsr": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_exist_sales": {
   "last_new_data": "2026-12-10T01:16Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_fhfa": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_fsi": {
   "last_new_data": "2026-12-10T01:16Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_gdp_pc": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_gdp_real": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_gov10": {
-  "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_new_data": "2026-12-16T04:55Z",
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_gov2": {
-  "last_new_data": "2026-12-15T08:16Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_new_data": "2026-12-16T04:55Z",
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_hh_credit_gdp": {
   "last_new_data": "2026-12-08T00:18Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_homeown": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_mdsr": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_median_price": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_mort15": {
   "last_new_data": "2026-12-11T04:07Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_mort30": {
   "last_new_data": "2026-12-11T04:07Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_new_inv": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_new_mos": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_new_sales": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_payems": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_permits": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_policy": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_pop": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_re_loans": {
   "last_new_data": "2026-12-12T03:56Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_rec": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_rent_vac": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_resinv": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_saving": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_starts": {
   "last_new_data": "2026-12-03T14:30Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  },
  "us_unrate": {
   "last_new_data": "2026-12-04T19:35Z",
-  "last_success": "2026-12-15T11:51Z"
+  "last_success": "2026-12-16T04:55Z"
  }
 }
