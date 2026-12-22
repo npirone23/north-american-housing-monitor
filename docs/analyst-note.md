@@ -1,7 +1,9 @@
 # Daily analyst note: instructions for the scheduled review
 
-A scheduled Claude task runs each morning after the 6 AM (Toronto) data refresh. It reads the
-day's data and writes a short analyst note that appears at the top of the Daily Market Brief page.
+A scheduled Claude task runs each night at 11:17 PM (Toronto). GitHub often starts the 6 AM data
+refresh many hours late, so the task runs late enough to follow it. It
+reads the day's data and writes a short analyst note that appears at the top of the Daily Market
+Brief page.
 
 ## Inputs (read these, nothing else is needed)
 - `site/data/briefs/index.json`: newest entry first. Use its `date` as TODAY.
