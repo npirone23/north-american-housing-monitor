@@ -12,6 +12,11 @@ import requests
 UA = {"User-Agent": "north-american-housing-monitor/1.0 (open-source research dashboard)"}
 SCALAR = {0: 1, 1: 10, 2: 100, 3: 1e3, 4: 1e4, 5: 1e5, 6: 1e6, 7: 1e7, 8: 1e8, 9: 1e9}
 
+# FRED's keyless endpoint can answer slowly and refuse (HTTP 403) most requests. Without a cap,
+# retrying all of its series outlasts the workflow's 30-minute limit and the whole day is lost.
+FRED_BUDGET_S = 15 * 60
+_fred_spent = 0.0
+
 
 def _get(url, method="GET", tries=4, headers=UA, **kw):
     last = None
@@ -23,7 +28,8 @@ def _get(url, method="GET", tries=4, headers=UA, **kw):
             last = RuntimeError(f"HTTP {r.status_code} from {url}")
         except requests.RequestException as e:  # network error, retry with backoff
             last = e
-        time.sleep(2 ** i)
+        if i < tries - 1:
+            time.sleep(2 ** i)
     raise last
 
 
@@ -86,6 +92,18 @@ def fetch_statcan(pid, coord):
 
 
 def fetch_fred(sid):
+    """Fetch one FRED series, within a time budget shared by all FRED series in the run."""
+    global _fred_spent
+    if _fred_spent >= FRED_BUDGET_S:
+        raise RuntimeError(f"skipped {sid}: FRED time budget for this run is used up")
+    start = time.monotonic()
+    try:
+        return _fetch_fred(sid)
+    finally:
+        _fred_spent += time.monotonic() - start
+
+
+def _fetch_fred(sid):
     key = os.environ.get("FRED_API_KEY")
     if key:  # official API (preferred when a free key is configured as a secret)
         j = _get("https://api.stlouisfed.org/fred/series/observations",
@@ -95,7 +113,7 @@ def fetch_fred(sid):
         return s, {"source_title": None, "release_time": None}
     # keyless public CSV endpoint; it stalls requests carrying unfamiliar custom User-Agents,
     # so the library's default User-Agent is used here
-    r = _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", headers=None)
+    r = _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", tries=2, headers=None)
     if not r.text.startswith("observation_date"):
         raise RuntimeError(f"FRED did not return CSV for {sid}")
     df = pd.read_csv(io.StringIO(r.text), na_values=["."])
