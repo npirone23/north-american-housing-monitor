@@ -307,8 +307,7 @@ def event_study(policies, S):
             if mode == "yoy3":
                 s = s.rolling(3).mean().dropna()
             if mode in ("yoy", "yoy3"):
-                s = ((s / s.shift(12 if len(s) > 2 and (s.index[1] - s.index[0]).days < 40 else 4)) - 1) * 100
-                s = s.dropna()
+                s = risk.yoy(s).dropna()
             vals = []
             for o in OFFSETS:
                 d = t0 + pd.DateOffset(months=o)

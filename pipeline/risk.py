@@ -49,8 +49,19 @@ def expanding_percentile(s, min_obs):
     return pd.Series(out, index=s.index).dropna()
 
 
-def yoy(s, periods):
-    return (s / s.shift(periods) - 1) * 100
+def months_earlier(s, months):
+    """Each date's value `months` calendar months earlier; NaN when that period is missing from the source.
+
+    Matches on dates, not row counts: s.shift(12) silently compares the wrong months when the data has a gap.
+    """
+    prior = s.copy()
+    prior.index = prior.index + pd.DateOffset(months=months)
+    return prior.reindex(s.index)
+
+
+def yoy(s):
+    """Percent change from the same period a year earlier, at any frequency."""
+    return (s / months_earlier(s, 12) - 1) * 100
 
 
 def derive(raw):
@@ -59,17 +70,19 @@ def derive(raw):
     g = raw.get
 
     def add(key, s, name, units, freq, country, note, higher=None):
+        # newest input period for which no value can be calculated (e.g. its year-ago month is missing)
+        gap = s.index[-1].strftime("%Y-%m-%d") if len(s) and pd.isna(s.iloc[-1]) else None
         s = s.dropna()
         if len(s):
             d[key] = (s, dict(key=key, name=name, units=units, freq=freq, country=country, notes=note,
-                              higher=higher, derived=True))
+                              higher=higher, derived=True, latest_gap=gap))
 
     # --- Canada ---
     if g("ca_resmort_bal") is not None:
-        add("ca_rmcred_yoy", yoy(g("ca_resmort_bal"), 12), "Residential mortgage credit growth, y/y", "% y/y", "M", "CA",
+        add("ca_rmcred_yoy", yoy(g("ca_resmort_bal")), "Residential mortgage credit growth, y/y", "% y/y", "M", "CA",
             "Derived from StatCan table 36-10-0639 (seasonally adjusted balances).", None)
     if g("ca_hhcredit_bal") is not None:
-        add("ca_hhcred_yoy", yoy(g("ca_hhcredit_bal"), 12), "Household credit growth, y/y", "% y/y", "M", "CA",
+        add("ca_hhcred_yoy", yoy(g("ca_hhcredit_bal")), "Household credit growth, y/y", "% y/y", "M", "CA",
             "Derived from StatCan table 36-10-0639.", None)
     if g("ca_bis_nom") is not None and g("ca_hdi") is not None and g("ca_pop") is not None:
         inc_pc = (g("ca_hdi") / g("ca_pop")).dropna()
@@ -86,7 +99,7 @@ def derive(raw):
         add("ca_ptr", ptr, "Price-to-rent index, Canada (BIS nominal prices / CPI rent)", "long-run avg = 100", "Q",
             "CA", "Derived: BIS nominal property prices divided by the CPI rent component (quarterly average).", "risk")
     if g("ca_bis_real") is not None:
-        add("ca_real_yoy", yoy(g("ca_bis_real"), 4), "Real house prices, Canada, y/y", "% y/y", "Q", "CA",
+        add("ca_real_yoy", yoy(g("ca_bis_real")), "Real house prices, Canada, y/y", "% y/y", "Q", "CA",
             "Derived from BIS real residential property prices.", "safe")
         dd = (g("ca_bis_real") / g("ca_bis_real").cummax() - 1) * 100
         add("ca_real_dd", dd, "Real house price drawdown from peak, Canada", "% from peak", "Q", "CA",
@@ -100,31 +113,31 @@ def derive(raw):
             "pp", "M", "CA", "Sahm-style rule applied to Canadian LFS data; not an official recession call.", "risk")
     if g("ca_mort5") is not None:
         m = g("ca_mort5")
-        add("ca_mort5_chg24", m - m.shift(24), "5-year mortgage rate, 24-month change, Canada", "pp", "M", "CA",
+        add("ca_mort5_chg24", m - months_earlier(m, 24), "5-year mortgage rate, 24-month change, Canada", "pp", "M", "CA",
             "Proxy for renewal payment shock on 5-year terms.", "risk")
     if g("ca_gdp_real") is not None:
-        add("ca_gdp_yoy", yoy(g("ca_gdp_real"), 4), "Real GDP growth, Canada, y/y", "% y/y", "Q", "CA", "", "safe")
+        add("ca_gdp_yoy", yoy(g("ca_gdp_real")), "Real GDP growth, Canada, y/y", "% y/y", "Q", "CA", "", "safe")
     if g("ca_resinv_nom") is not None and g("ca_gdp_nom") is not None:
         add("ca_resinv_share", g("ca_resinv_nom") / g("ca_gdp_nom") * 100,
             "Residential investment share of GDP, Canada", "% of GDP", "Q", "CA", "Current prices.", "risk")
     if g("ca_resinv_real") is not None:
-        add("ca_resinv_yoy", yoy(g("ca_resinv_real"), 4), "Real residential investment growth, Canada, y/y",
+        add("ca_resinv_yoy", yoy(g("ca_resinv_real")), "Real residential investment growth, Canada, y/y",
             "% y/y", "Q", "CA", "", "safe")
     if g("ca_pop") is not None:
-        add("ca_pop_yoy", yoy(g("ca_pop"), 4), "Population growth, Canada, y/y", "% y/y", "Q", "CA", "", None)
+        add("ca_pop_yoy", yoy(g("ca_pop")), "Population growth, Canada, y/y", "% y/y", "Q", "CA", "", None)
     if g("ca_starts") is not None and g("ca_pop") is not None:
         pop_m = g("ca_pop").resample("MS").ffill(limit=2)
         spc = (g("ca_starts") * 1000 / pop_m * 1000).dropna()
         add("ca_starts_pc", spc, "Housing starts per 1,000 residents (SAAR), Canada", "per 1,000", "M", "CA",
             "Starts SAAR divided by latest quarterly population estimate (held for the quarter only).", None)
     if g("ca_cpi") is not None:
-        add("ca_cpi_yoy", yoy(g("ca_cpi"), 12), "CPI inflation, Canada, y/y", "% y/y", "M", "CA", "", None)
+        add("ca_cpi_yoy", yoy(g("ca_cpi")), "CPI inflation, Canada, y/y", "% y/y", "M", "CA", "", None)
         if g("ca_policy") is not None:
             pr = g("ca_policy")
-            add("ca_real_policy", (pr - yoy(g("ca_cpi"), 12)).dropna(), "Real policy rate, Canada (policy minus CPI y/y)",
+            add("ca_real_policy", (pr - yoy(g("ca_cpi"))).dropna(), "Real policy rate, Canada (policy minus CPI y/y)",
                 "%", "M", "CA", "Ex-post real rate.", None)
     if g("ca_cpi_rent") is not None:
-        add("ca_rent_yoy", yoy(g("ca_cpi_rent"), 12), "CPI rent inflation, Canada, y/y", "% y/y", "M", "CA", "", None)
+        add("ca_rent_yoy", yoy(g("ca_cpi_rent")), "CPI rent inflation, Canada, y/y", "% y/y", "M", "CA", "", None)
     if g("ca_gov10") is not None and g("ca_gov2") is not None:
         add("ca_10y2y", (g("ca_gov10") - g("ca_gov2")).dropna(), "10-year minus 2-year GoC spread", "pp", "M", "CA",
             "Monthly averages of daily benchmark yields.", "safe")
@@ -142,29 +155,29 @@ def derive(raw):
         add("us_ptr", ptr, "Price-to-rent index, U.S. (BIS nominal prices / CPI rent of primary residence)",
             "long-run avg = 100", "Q", "US", "Derived.", "risk")
     if g("us_bis_real") is not None:
-        add("us_real_yoy", yoy(g("us_bis_real"), 4), "Real house prices, U.S., y/y", "% y/y", "Q", "US",
+        add("us_real_yoy", yoy(g("us_bis_real")), "Real house prices, U.S., y/y", "% y/y", "Q", "US",
             "Derived from BIS real residential property prices.", "safe")
         dd = (g("us_bis_real") / g("us_bis_real").cummax() - 1) * 100
         add("us_real_dd", dd, "Real house price drawdown from peak, U.S.", "% from peak", "Q", "US", "", "safe")
     if g("us_cs_nat") is not None and g("us_cpi") is not None:
         real = (g("us_cs_nat") / g("us_cpi")).dropna()
-        add("us_cs_real_yoy", yoy(real, 12), "Real Case-Shiller national index, y/y", "% y/y", "M", "US",
+        add("us_cs_real_yoy", yoy(real), "Real Case-Shiller national index, y/y", "% y/y", "M", "US",
             "Case-Shiller national (NSA) deflated by CPI-U.", "safe")
     if g("us_unrate") is not None:
         add("us_sahm", sahm_style_gap(g("us_unrate")), "Unemployment momentum gap, U.S. (3m avg minus prior 12m low)",
             "pp", "M", "US", "Sahm-style rule computed from current-vintage data.", "risk")
     if g("us_mort30") is not None:
         m = g("us_mort30")
-        add("us_mort30_chg24", m - m.shift(24), "30-year mortgage rate, 24-month change, U.S.", "pp", "M", "US", "", "risk")
+        add("us_mort30_chg24", m - months_earlier(m, 24), "30-year mortgage rate, 24-month change, U.S.", "pp", "M", "US", "", "risk")
     if g("us_gdp_real") is not None:
-        add("us_gdp_yoy", yoy(g("us_gdp_real"), 4), "Real GDP growth, U.S., y/y", "% y/y", "Q", "US", "", "safe")
+        add("us_gdp_yoy", yoy(g("us_gdp_real")), "Real GDP growth, U.S., y/y", "% y/y", "Q", "US", "", "safe")
     if g("us_resinv") is not None:
-        add("us_resinv_yoy", yoy(g("us_resinv"), 4), "Residential investment growth (nominal), U.S., y/y", "% y/y",
+        add("us_resinv_yoy", yoy(g("us_resinv")), "Residential investment growth (nominal), U.S., y/y", "% y/y",
             "Q", "US", "", "safe")
     if g("us_cpi") is not None:
-        add("us_cpi_yoy", yoy(g("us_cpi"), 12), "CPI inflation, U.S., y/y", "% y/y", "M", "US", "", None)
+        add("us_cpi_yoy", yoy(g("us_cpi")), "CPI inflation, U.S., y/y", "% y/y", "M", "US", "", None)
         if g("us_policy") is not None:
-            add("us_real_policy", (g("us_policy") - yoy(g("us_cpi"), 12)).dropna(),
+            add("us_real_policy", (g("us_policy") - yoy(g("us_cpi"))).dropna(),
                 "Real policy rate, U.S. (fed funds minus CPI y/y)", "%", "M", "US", "Ex-post real rate.", None)
     if g("us_starts") is not None and g("us_pop") is not None:
         add("us_starts_pc", (g("us_starts") / g("us_pop") * 1000).dropna(), "Housing starts per 1,000 residents (SAAR), U.S.",
@@ -175,12 +188,12 @@ def derive(raw):
         k, rname = code.lower(), spec[0]
         nh = g(f"r_{k}_nhpi")
         if nh is not None:
-            add(f"r_{k}_nhpi_yoy", yoy(nh, 12), f"New home prices y/y, {rname}", "% y/y", "M", "CA", "NHPI.", "safe")
+            add(f"r_{k}_nhpi_yoy", yoy(nh), f"New home prices y/y, {rname}", "% y/y", "M", "CA", "NHPI.", "safe")
             add(f"r_{k}_nhpi_dd", (nh / nh.cummax() - 1) * 100, f"New home prices, % from peak, {rname}", "% from peak",
                 "M", "CA", "NHPI.", "safe")
         ur = g(f"r_{k}_unrate")
         if ur is not None:
-            add(f"r_{k}_ur_chg12", ur - ur.shift(12), f"Unemployment rate, 12-month change, {rname}", "pp", "M", "CA", "",
+            add(f"r_{k}_ur_chg12", ur - months_earlier(ur, 12), f"Unemployment rate, 12-month change, {rname}", "pp", "M", "CA", "",
                 "risk")
         for m, lab in (("start", "starts"), ("compl", "completions")):
             s_ = g(f"r_{k}_{m}")
@@ -188,7 +201,7 @@ def derive(raw):
                 r12 = s_.rolling(12).sum().where(s_.index.to_series().diff().dt.days.rolling(11).max() < 32)
                 add(f"r_{k}_{m}_12m", r12, f"Housing {lab}, rolling 12-month total, {rname}", "units", "M", "CA",
                     "Sum of the latest 12 monthly (NSA) observations.", None)
-                add(f"r_{k}_{m}_12m_yoy", yoy(r12.dropna(), 12), f"Housing {lab}, 12-month total y/y, {rname}", "% y/y",
+                add(f"r_{k}_{m}_12m_yoy", yoy(r12.dropna()), f"Housing {lab}, 12-month total y/y, {rname}", "% y/y",
                     "M", "CA", "", None)
         un, ab = g(f"r_{k}_unabs"), g(f"r_{k}_absorb")
         if un is not None and ab is not None:
@@ -196,13 +209,13 @@ def derive(raw):
             add(f"r_{k}_mos_new", mos, f"Months of unsold new inventory, {'all CMAs' if code == 'CA' else rname}",
                 "months", "M", "CA", "Unabsorbed completed units divided by average monthly absorptions over the last 12 months.",
                 "risk")
-            add(f"r_{k}_unabs_yoy", yoy(un.rolling(3).mean().dropna(), 12),
+            add(f"r_{k}_unabs_yoy", yoy(un.rolling(3).mean().dropna()),
                 f"Unabsorbed new inventory (3m avg) y/y, {'all CMAs' if code == 'CA' else rname}", "% y/y", "M", "CA", "", "risk")
-        for m, lab, per in (("rent2", "Average 2-bedroom rent", 1), ("ask2", "Asking 2-bedroom rent", 4)):
+        for m, lab, freq in (("rent2", "Average 2-bedroom rent", "A"), ("ask2", "Asking 2-bedroom rent", "Q")):
             s_ = g(f"r_{k}_{m}")
             if s_ is not None:
-                add(f"r_{k}_{m}_yoy", yoy(s_, per), f"{lab} y/y, {'all CMAs' if code == 'CA' and m == 'ask2' else rname}",
-                    "% y/y", "A" if per == 1 else "Q", "CA", "", "safe")
+                add(f"r_{k}_{m}_yoy", yoy(s_), f"{lab} y/y, {'all CMAs' if code == 'CA' and m == 'ask2' else rname}",
+                    "% y/y", freq, "CA", "", "safe")
     return d
 
 

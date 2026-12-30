@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
 from analytics import change_vs_date, drawdown, mortgage_payment, percentile_rank, sahm_style_gap, to_monthly  # noqa
-from risk import compute_index, expanding_percentile  # noqa
+from risk import compute_index, derive, expanding_percentile, yoy  # noqa
 
 
 def test_percentile_rank_midpoint_ties():
@@ -63,3 +63,31 @@ def test_index_not_published_below_coverage():
     only_val = {"ca_ptoi": pd.Series(rng.normal(size=len(idx)), index=idx)}  # 25% of weight
     r = compute_index("CA", only_val)
     assert r["composite"] is None and r["confidence"] == "insufficient"
+
+
+def test_yoy_matches_calendar_months_across_a_gap():
+    idx = pd.date_range("2024-01-01", "2026-11-01", freq="MS")
+    s = pd.Series(np.arange(100.0, 100 + len(idx)), index=idx)
+    full, y = yoy(s), yoy(s.drop(pd.Timestamp("2025-10-01")))
+    assert np.isnan(y["2026-10-01"])                                  # year-ago month missing: no value
+    assert y["2026-11-01"] == pytest.approx(full["2026-11-01"])       # Nov vs Nov, not vs Sep
+    assert y.drop(pd.Timestamp("2026-10-01")).equals(full.reindex(y.index).drop(pd.Timestamp("2026-10-01")))
+
+
+def test_yoy_quarterly_and_annual():
+    q = pd.Series([100, 1, 1, 1, 110.0], index=pd.date_range("2024-01-01", periods=5, freq="QS"))
+    a = pd.Series([100, 105.0], index=pd.to_datetime(["2024-01-01", "2025-01-01"]))
+    assert yoy(q).iloc[-1] == pytest.approx(10.0)
+    assert yoy(a).iloc[-1] == pytest.approx(5.0)
+
+
+def test_starts_yoy_missing_when_year_ago_total_is_missing():
+    idx = pd.date_range("2023-01-01", "2026-11-01", freq="MS")
+    full = pd.Series(100.0, index=idx)
+    gappy = full.drop(pd.date_range("2025-07-01", "2025-09-01", freq="MS"))
+    d = derive({"r_tor_start": gappy, "r_cgy_start": full})
+    s, meta = d["r_tor_start_12m_yoy"]
+    assert s.index[-1] == pd.Timestamp("2025-06-01") and meta["latest_gap"] == "2026-11-01"
+    assert d["r_tor_start_12m"][0].index[-1] == pd.Timestamp("2026-11-01")   # the total itself is still valid
+    s, meta = d["r_cgy_start_12m_yoy"]
+    assert s.index[-1] == pd.Timestamp("2026-11-01") and meta["latest_gap"] is None
