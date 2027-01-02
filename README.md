@@ -33,7 +33,8 @@ data/fetch_log.csv    every retrieval attempt
   update `pipeline/registry.py`, note it in the series' `notes`.
 * **Add a series:** add one line to `pipeline/registry.py` (verify the identifier against the source first),
   then reference its key in `site/app.js`.
-* **Optional FRED API key:** add a repository secret `FRED_API_KEY` (free at fred.stlouisfed.org). Not needed today.
+* **Optional FRED API key:** add a repository secret `FRED_API_KEY` (free at fred.stlouisfed.org). Recommended: the keyless
+  endpoint has been slow since 2026-12-11 and has refused many requests since 2026-12-19.
 
 ## Methodology (risk index)
 
