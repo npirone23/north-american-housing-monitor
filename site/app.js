@@ -47,7 +47,10 @@ function pts(k) { const s = S(k); return s ? s.dates.map((d, i) => [d, s.values[
 function periodsPerYear(k) { const f = S(k).meta.chart_freq || S(k).meta.freq; return f === 'A' ? 1 : f === 'Q' ? 4 : 12; }
 function transform(k, mode, base) {
   const p = pts(k); const n = periodsPerYear(k); const x = p.map(a => a[0]); const v = p.map(a => a[1]);
-  const lag = (j) => v.map((a, i) => i >= j && v[i - j] ? (a / v[i - j] - 1) * 100 : null);
+  // look up the value j periods earlier by calendar month, not row position, so gaps in the data give no value
+  const month = d => +d.slice(0, 4) * 12 + +d.slice(5, 7); const byMonth = new Map(p.map(a => [month(a[0]), a[1]]));
+  const prior = (i, j) => byMonth.get(month(x[i]) - j * 12 / n);
+  const lag = (j) => v.map((a, i) => prior(i, j) ? (a / prior(i, j) - 1) * 100 : null);
   const ma = (w) => v.map((a, i) => i >= w - 1 ? v.slice(i - w + 1, i + 1).reduce((s, b) => s + b, 0) / w : null);
   let y;
   switch (mode) {
@@ -55,7 +58,7 @@ function transform(k, mode, base) {
     case 'pop': y = lag(1); break;
     case 'r3': y = lag(n === 4 ? 1 : 3); break;
     case 'r6': y = lag(n === 4 ? 2 : 6); break;
-    case 'diff12': y = v.map((a, i) => i >= n ? a - v[i - n] : null); break;
+    case 'diff12': y = v.map((a, i) => prior(i, n) != null ? a - prior(i, n) : null); break;
     case 'ma3': y = ma(n === 4 ? 1 : 3); break;
     case 'ma6': y = ma(n === 4 ? 2 : 6); break;
     case 'ma12': y = ma(n); break;
@@ -621,6 +624,7 @@ const HEAT = [
 ];
 function heatCell(k, dir, dec) {
   const s = S(k); if (!s || !s.stats) return '<td class="n na">n/a</td>';
+  if (s.meta.latest_gap) return `<td class="n na" title="${esc(s.meta.name)} · ${esc(ym(s.meta.latest_gap))} · comparison period missing in the source">n/a</td>`;
   const st = s.stats; const p = st.percentile; const col = pctColor(p, dir);
   const bg = dir && p != null ? `background:color-mix(in srgb, ${col} ${Math.round(Math.abs((dir === 'risk' ? p : 100 - p) - 50) * 0.7)}%, transparent)` : '';
   return `<td class="n" style="${bg}" title="${esc(s.meta.name)} · ${esc(ym(st.latest_date))} · percentile ${fmt(p, 0)}">${fmt(st.latest, dec)}</td>`;
@@ -632,7 +636,7 @@ PAGES.regional = () => {
   <tbody>${REG.map(([c, n]) => `<tr><td><a href="#regional" data-r="${c}" class="regpick">${esc(n)}${c === 'ca' ? ' <span class="note">(CMAs for inventory/vacancy)</span>' : ''}</a></td>${HEAT.map(h => heatCell(h[0].replace('{}', c), h[2], h[3])).join('')}</tr>`).join('')}</tbody></table>
   <p class="note">New home prices are the StatCan New Housing Price Index (builders' prices), not resale prices. Unemployment is a 3-month moving average. Vacancy is the latest October CMHC survey. Ottawa NHPI is the Ontario part only.</p></div>
   <div class="section panel"><h2>Housing market breadth</h2><div class="sub">Share of the 10 provinces and metros showing each kind of weakness. Rising breadth means weakness is spreading rather than isolated.</div>
-    <div class="grid g4" style="margin-bottom:8px">${Object.values(B).map(b => `<div class="out"><span>${esc(b.label)}</span><b>${fmt(b.values[b.values.length - 1], 0)}%</b><span>${esc(b.latest_date)} · ${b.regions} regions</span></div>`).join('')}</div>
+    <div class="grid g4" style="margin-bottom:8px">${Object.values(B).map(b => `<div class="out"><span>${esc(b.label)}</span><b>${fmt(b.values[b.values.length - 1], 0)}%</b><span>${esc(b.latest_date)} · ${Object.values(b.latest_flags).filter(f => f != null).length} of ${b.regions} regions</span></div>`).join('')}</div>
     <div class="chart" id="breadthChart"></div></div>
   <div class="section"><div class="pagehead"><h2>Region detail</h2><select id="regSel">${REG.map(([c, n]) => `<option value="${c}" ${c === regSel ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
     <div class="grid g2" id="regCharts"></div></div>`;

@@ -217,12 +217,24 @@ def sec_supply(c):
                  + (f", with the unsold stock {signed(un['latest'])}% y/y." if un else "."))
         sig += 1 if mos["percentile"] >= 80 else 0
     cmas = [("tor", "Toronto"), ("van", "Vancouver"), ("cgy", "Calgary"), ("edm", "Edmonton"), ("mtl", "Montréal"), ("ott", "Ottawa")]
-    st12 = [(n, c.v(f"r_{k}_start_12m_yoy")) for k, n in cmas if c.v(f"r_{k}_start_12m_yoy") is not None]
+    st12, no_base = [], []
+    for k, n in cmas:
+        key = f"r_{k}_start_12m_yoy"
+        if c.v(key) is None:
+            continue
+        if c.meta(key).get("latest_gap"):  # the last calculable value is old; do not present it as current
+            no_base.append(n)
+        else:
+            st12.append((n, c.v(key)))
     if st12:
         lo = min(st12, key=lambda x: x[1])
         hi = max(st12, key=lambda x: x[1])
-        p.append(f"Across the six largest metros, 12-month starts range from {signed(lo[1], 0)}% y/y in {lo[0]} "
+        where = "the six largest metros" if len(st12) == len(cmas) else ", ".join(n for n, _ in st12)
+        p.append(f"Across {where}, 12-month starts range from {signed(lo[1], 0)}% y/y in {lo[0]} "
                  f"to {signed(hi[1], 0)}% in {hi[0]}.")
+    if no_base:
+        p.append(f"No year-over-year figure for 12-month starts in {', '.join(no_base)}: "
+                 "the source data is missing months needed for the comparison.")
     p.append("Resale listings and sales (CREA) are not included; see Data sources.")
     return dict(title="Supply and new-home inventory", tone="risk" if sig else "mixed", paragraphs=p,
                 keys=["ca_starts", "r_ca_mos_new", "r_ca_unabs_yoy"])

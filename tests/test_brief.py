@@ -34,3 +34,12 @@ def test_brief_sentences_have_no_missing_values():
     text = " ".join(p for s in b["sections"] for p in s["paragraphs"])
     assert "None" not in text and "nan" not in text.lower()
     assert b["sections"][0]["title"] == "Where things stand"
+
+
+def test_brief_does_not_present_an_old_starts_figure_as_current():
+    D = _dash()
+    for k in ("tor", "van", "cgy", "edm", "mtl", "ott"):
+        D["series"][f"r_{k}_start_12m_yoy"]["meta"]["latest_gap"] = "2026-11-01" if k == "tor" else None
+    text = " ".join(brief.sec_supply(brief.Ctx(D))["paragraphs"])
+    assert "Across Vancouver, Calgary, Edmonton, Montréal, Ottawa, 12-month starts" in text
+    assert "No year-over-year figure for 12-month starts in Toronto:" in text
